@@ -1,0 +1,631 @@
+/**
+ * 信息录入业务区 — 对齐 preview/InfoInput.html
+ * 生成页面时与 layout-shell.css 一并引入
+ */
+    :root {
+      --primary: #1c5cfb;
+      --primary-light: #edf3ff;
+      --primary-bg-nav: #eaf5ff;
+      --text-0: #1c1f23;
+      --text-1: #171a1c;
+      --text-2: rgba(28, 31, 35, 0.6);
+      --text-3: rgba(23, 26, 28, 0.45);
+      --text-disabled: #888d92;
+      --danger: #f93920;
+      --bg-page: #f9f9f9;
+      --bg-white: #ffffff;
+      --tab-line-border: rgba(28, 31, 35, 0.08);
+      --fill-muted: rgba(46, 50, 56, 0.05);
+      --font: "PingFang SC", -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+      --header-h: 60px;
+      --sidebar-w: 272px;
+      --content-w: 1072px;
+      --radius-card: 12px;
+      --radius-sm: 3px;
+      --spacing-loose: 24px;
+      --preview-card-width: 330px;
+      --form-column-max-width: calc(100% - var(--preview-card-width) - var(--spacing-loose));
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font);
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--text-0);
+    }
+
+    /* Figma 1732:122528：信息输入 */
+    /* 固定底栏留白；padding-top 由 layout-shell.css 提供 */
+    .content-area {
+      padding-bottom: 96px;
+    }
+    .main {
+      max-width: var(--content-w);
+      margin: 0 auto;
+      padding: 0 0 48px;
+    }
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      height: 24px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      line-height: 20px;
+    }
+    .breadcrumb a, .breadcrumb .sep { color: var(--text-2); text-decoration: none; }
+    .breadcrumb .sep { margin: 0 4px; }
+    .breadcrumb .current { color: var(--text-0); }
+
+    /* Figma 1732:122536 / 2173:26619：白底卡片 12px 圆角 */
+    .card {
+      background: var(--bg-white);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+    }
+    .card.form-card {
+      flex: 1;
+      min-width: 0;
+      padding: 24px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .form-sections {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    /* Figma 2286:31571：信息标题 ↔ 字段组 gap 24px */
+    .form-section {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .form-section.is-hidden { display: none !important; }
+    .section-title {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 20px;
+      color: var(--text-0);
+      margin: 0;
+    }
+    .form-row.no-preview .card.form-card {
+      max-width: 100%;
+    }
+    .form-row.no-preview .form-control-col,
+    .form-row.no-preview .form-body {
+      max-width: var(--form-column-max-width);
+    }
+    .form-header {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .form-title {
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 24px;
+      color: var(--text-0);
+    }
+    .form-desc {
+      color: var(--text-2);
+      font-size: 14px;
+      line-height: 20px;
+    }
+    /* Figma 1732:122546：元信息行 */
+    .meta-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .meta-item {
+      display: inline-flex;
+      align-items: flex-start;
+      color: var(--text-2);
+      font-size: 14px;
+      line-height: 20px;
+    }
+    .meta-icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .meta-icon svg,
+    .meta-icon img {
+      display: block;
+      width: 16px;
+      height: 16px;
+    }
+    .meta-item-text {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      white-space: nowrap;
+    }
+    .meta-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--primary);
+      font-weight: 500;
+      line-height: 20px;
+      text-decoration: none;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+    .meta-link .meta-icon {
+      margin-top: 0;
+    }
+    .form-divider {
+      border: none;
+      border-top: 1px solid #e6e9ea;
+      margin: 0;
+    }
+    .form-body {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .form-cell.is-hidden,
+    .preview-card.is-hidden,
+    .form-footer.is-hidden,
+    .meta-item.is-hidden,
+    .meta-link.is-hidden {
+      display: none !important;
+    }
+    .form-cell {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+    .form-cell.is-center { align-items: center; }
+    .form-label-col {
+      width: 171px;
+      flex-shrink: 0;
+      min-height: 32px;
+      display: flex;
+      align-items: center;
+    }
+    .form-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 14px;
+      color: var(--text-0);
+      line-height: 20px;
+    }
+    .form-label .req { color: var(--danger); font-weight: 600; }
+    .form-label .label-help {
+      display: inline-flex;
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+    .form-label .label-help svg,
+    .form-label .label-help img {
+      display: block;
+      width: 16px;
+      height: 16px;
+    }
+    .form-control-col {
+      flex: 1;
+      min-width: 0;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .field-hint {
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--text-2);
+    }
+    .field-error {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      line-height: 16px;
+      color: #f64f4f;
+    }
+    .field-error .error-icon {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      display: inline-flex;
+    }
+    .field-error .error-icon svg,
+    .field-error .error-icon img {
+      display: block;
+      width: 14px;
+      height: 14px;
+    }
+    .ctrl-suffix-wrap {
+      position: relative;
+      width: 100%;
+    }
+    [data-role="datepicker-trigger"] {
+      cursor: pointer;
+      width: 100%;
+    }
+    [data-role="datepicker-trigger"] .ctrl-input[readonly] {
+      cursor: pointer;
+      background: var(--fill-muted);
+    }
+    .ctrl-suffix-wrap .ctrl {
+      padding-right: 32px;
+    }
+    .ctrl-suffix-icon {
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 32px;
+      pointer-events: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ctrl-suffix-icon svg,
+    .ctrl-suffix-icon img {
+      display: block;
+      width: 16px;
+      height: 16px;
+      min-width: 16px;
+      min-height: 16px;
+      flex-shrink: 0;
+    }
+    .ctrl {
+      height: 32px;
+      border-radius: var(--radius-sm);
+      background: var(--fill-muted);
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text-0);
+      width: 100%;
+    }
+    .ctrl::placeholder { color: var(--text-2); }
+    .ctrl-input { padding: 5px 12px; }
+    .ctrl-select {
+      padding: 0 32px 0 12px;
+      appearance: none;
+      color: var(--text-2);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M4 6l4 4 4-4' stroke='%232E3238' stroke-width='1.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 8px center;
+    }
+    .ctrl-select.has-search {
+      padding-left: 36px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M4 6l4 4 4-4' stroke='%232E3238' stroke-width='1.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Ccircle cx='7' cy='7' r='4.5' stroke='rgba%2828%2C31%2C35%2C0.35%29' stroke-width='1.5'/%3E%3Cpath stroke='rgba%2828%2C31%2C35%2C0.35%29' stroke-width='1.5' stroke-linecap='round' d='M10.5 10.5L14 14'/%3E%3C/svg%3E");
+      background-position: right 8px center, 12px center;
+    }
+    .ctrl-textarea {
+      min-height: 116px;
+      height: auto;
+      padding: 5px 12px 28px;
+      resize: none;
+      line-height: 20px;
+    }
+    .input-with-counter,
+    .textarea-wrap {
+      width: 100%;
+    }
+    .input-with-counter {
+      position: relative;
+    }
+    .input-with-counter .counter {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 12px;
+      color: var(--text-2);
+      pointer-events: none;
+    }
+    .textarea-wrap {
+      position: relative;
+    }
+    .textarea-wrap .counter {
+      position: absolute;
+      right: 12px;
+      bottom: 5px;
+      font-size: 12px;
+      color: var(--text-2);
+    }
+    .number-row {
+      display: flex;
+      align-items: center;
+      gap: 0;
+    }
+    .number-row + .number-row { margin-top: 8px; }
+    .number-row .sub-label {
+      width: 56px;
+      flex-shrink: 0;
+      font-size: 14px;
+    }
+    .number-row .ctrl { width: 200px; flex: none; }
+    .number-row .suffix {
+      width: 24px;
+      text-align: right;
+      font-size: 14px;
+      margin-left: 0;
+    }
+    .date-range {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+      height: 32px;
+      padding: 0 32px 0 8px;
+      background: var(--fill-muted);
+      border-radius: var(--radius-sm);
+      gap: 4px;
+    }
+    .date-range span { flex: 1; color: var(--text-2); font-size: 14px; padding: 0 4px; }
+    .date-range .sep { flex: none; color: var(--text-2); }
+    .date-range-suffix {
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .date-range-suffix svg,
+    .date-range-suffix img {
+      display: block;
+      width: 16px;
+      height: 16px;
+      min-width: 16px;
+      min-height: 16px;
+      flex-shrink: 0;
+    }
+    .upload-card {
+      border: 2px dashed rgba(28, 31, 35, 0.08);
+      border-radius: var(--radius-sm);
+      background: var(--fill-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-2);
+      flex-shrink: 0;
+    }
+    .upload-card svg,
+    .upload-card img {
+      display: block;
+      width: 16px;
+      height: 16px;
+    }
+    .upload-card.size-1x1 { width: 96px; height: 96px; }
+    .upload-card.size-16x9 { width: 171px; height: 96px; max-width: 100%; }
+    /* Figma 2288:33517：Light Button「添加内容」宽随文案 */
+    .btn-light {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: auto;
+      height: 32px;
+      padding: 6px 12px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: var(--fill-muted);
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 20px;
+      color: rgba(28, 31, 35, 0.8);
+      white-space: nowrap;
+      cursor: pointer;
+      font-family: inherit;
+      align-self: flex-start;
+      flex-shrink: 0;
+      box-sizing: border-box;
+    }
+    .btn-light .btn-light-icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      display: block;
+    }
+    .choice-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      min-height: 32px;
+    }
+    .choice-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .choice-item input { display: none; }
+    .radio-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1px solid rgba(28, 31, 35, 0.35);
+      flex-shrink: 0;
+      position: relative;
+    }
+    .choice-item input:checked + .radio-dot {
+      border-color: var(--primary);
+      background: var(--primary);
+    }
+    .choice-item input:checked + .radio-dot::after {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      background: #fff;
+    }
+    .check-box {
+      width: 16px;
+      height: 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(28, 31, 35, 0.35);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 10px;
+    }
+    .choice-item input:checked + .check-box {
+      background: #0064fa;
+      border-color: #0064fa;
+    }
+    .choice-item input:checked + .check-box::after { content: "✓"; }
+
+    .card.preview-card {
+      width: 330px;
+      flex-shrink: 0;
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-height: 646px;
+    }
+    .preview-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .preview-title {
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 24px;
+    }
+    .segmented.is-hidden,
+    .segmented:empty { display: none !important; }
+    .segmented {
+      display: inline-flex;
+      background: var(--fill-muted);
+      border-radius: var(--radius-sm);
+      padding: 4px;
+      gap: 0;
+    }
+    .segmented button {
+      border: none;
+      background: transparent;
+      padding: 4px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 16px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-family: inherit;
+      color: rgba(28, 31, 35, 0.8);
+    }
+    .segmented button.active {
+      background: var(--bg-white);
+      color: var(--primary);
+    }
+    .card.preview-card.has-gift-preview {
+      padding-bottom: 16px;
+      justify-content: flex-start;
+    }
+    .preview-canvas {
+      width: 298px;
+      height: 530px;
+      background: var(--fill-muted);
+      border-radius: var(--radius-sm);
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .preview-canvas.gift-preview-canvas {
+      width: 296px !important;
+      height: auto !important;
+      min-height: 0;
+      padding: 0;
+      margin: auto auto 0;
+      background: transparent !important;
+      overflow: visible;
+      flex-shrink: 0;
+    }
+    .card.preview-card.has-gift-preview .preview-canvas.gift-preview-canvas {
+      margin-top: auto;
+    }
+    .preview-canvas.gift-preview-canvas img {
+      width: 296px;
+      height: auto;
+      max-width: 296px;
+      object-fit: contain;
+      object-position: center bottom;
+      display: block;
+      border-radius: inherit;
+    }
+    .preview-caption {
+      text-align: center;
+      font-size: 14px;
+      color: var(--text-0);
+      margin-top: 8px;
+    }
+    .preview-caption.is-hidden {
+      display: none !important;
+    }
+
+    .form-footer {
+      position: fixed;
+      left: var(--sidebar-w);
+      right: 0;
+      bottom: 0;
+      height: 80px;
+      background: var(--bg-white);
+      border-top: 1px solid #e6e9ea;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 24px 48px 24px 80px;
+      z-index: 90;
+    }
+    .form-footer-actions {
+      display: flex;
+      gap: 12px;
+    }
+    .btn-cancel {
+      min-width: 52px;
+      height: 32px;
+      padding: 6px 12px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: var(--fill-muted);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-0);
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-submit {
+      min-width: 52px;
+      height: 32px;
+      padding: 6px 12px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: var(--primary);
+      font-size: 14px;
+      font-weight: 600;
+      color: #fff;
+      cursor: pointer;
+      font-family: inherit;
+    }
+  

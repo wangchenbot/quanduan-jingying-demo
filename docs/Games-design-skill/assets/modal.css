@@ -1,0 +1,596 @@
+/**
+ * 弹窗业务区 — 对齐 preview/Modal.html
+ * 生成页面时与 layout-shell.css 一并引入
+ */
+    :root {
+      --primary: #1c5cfb;
+      --primary-light: #edf3ff;
+      --text-0: #1c1f23;
+      --text-2: rgba(28, 31, 35, 0.6);
+      --danger: #f93920;
+      --bg-page: #f9f9f9;
+      --bg-white: #ffffff;
+      --fill-muted: rgba(46, 50, 56, 0.05);
+      --font: "PingFang SC", -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+      --content-w: 1072px;
+      --radius-card: 12px;
+      --radius-sm: 3px;
+      --modal-width-small: 448px;
+      --modal-width-medium: 684px;
+      --modal-width-large: 920px;
+      --modal-padding-x: 24px;
+      --modal-title-body-gap: 24px;
+      --modal-footer-height: 80px;
+      --z-modal: 1000;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font); font-size: 14px; line-height: 20px; color: var(--text-0); }
+
+    .content-area { padding-bottom: 48px; }
+    .main { max-width: var(--content-w); margin: 0 auto; padding: 0 0 48px; }
+
+    .page-title { font-size: 24px; font-weight: 600; line-height: 32px; margin-bottom: 8px; }
+    .page-desc { color: var(--text-2); margin-bottom: 24px; }
+
+    .showcase-section { margin-bottom: 32px; }
+    .section-head {
+      display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px;
+    }
+    .section-head h2 { font-size: 16px; font-weight: 600; line-height: 24px; }
+    .section-head span { font-size: 12px; color: var(--text-2); }
+
+    .content-subsection { margin-bottom: 24px; }
+    .content-subsection:last-child { margin-bottom: 0; }
+    .subsection-head {
+      display: flex; align-items: baseline; gap: 8px;
+      margin-bottom: 12px; padding-left: 4px;
+    }
+    .subsection-head h3 { font-size: 14px; font-weight: 600; line-height: 20px; }
+    .subsection-head span { font-size: 12px; color: var(--text-2); }
+
+    .rule-note {
+      background: var(--bg-white);
+      border-radius: var(--radius-card);
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      color: var(--text-2);
+      line-height: 20px;
+    }
+    .rule-note strong { color: var(--text-0); font-weight: 600; }
+
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .demo-card {
+      background: var(--bg-white);
+      border-radius: var(--radius-card);
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 120px;
+    }
+    .demo-card h3 { font-size: 14px; font-weight: 600; line-height: 20px; }
+    .demo-card p { font-size: 12px; color: var(--text-2); flex: 1; }
+    .demo-meta { font-size: 12px; color: var(--text-2); font-family: ui-monospace, monospace; }
+
+    .btn-demo {
+      align-self: flex-start;
+      height: 32px;
+      padding: 6px 12px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: var(--primary);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-demo:hover { opacity: 0.92; }
+    .btn-demo.is-tertiary {
+      background: var(--fill-muted);
+      color: var(--text-0);
+      font-weight: 400;
+    }
+    .btn-demo.is-danger { background: var(--danger); }
+
+    /* ===== Modal overlay ===== */
+    .modal-mask {
+      position: fixed; inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: var(--z-modal);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 24px;
+    }
+    .modal-mask.is-open { display: flex; }
+
+    .platform-modal {
+      background: var(--bg-white);
+      border: 1px solid rgba(28, 31, 35, 0.08);
+      border-radius: var(--radius-card);
+      box-shadow: 0 0 1px rgba(0, 0, 0, 0.3), 0 4px 14px rgba(0, 0, 0, 0.1);
+      width: var(--modal-width-small);
+      max-width: 100%;
+      max-height: calc(100vh - 96px);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .platform-modal.size-medium { width: var(--modal-width-medium); }
+    .platform-modal.size-large { width: var(--modal-width-large); }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 24px var(--modal-padding-x) 0;
+      flex-shrink: 0;
+    }
+    .platform-modal.closable-only .modal-header { display: none; }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 24px;
+      color: var(--text-0);
+      flex: 1;
+      min-width: 0;
+    }
+    .platform-modal.style-illus-2 .modal-header {
+      padding: 24px 24px 0;
+      position: relative;
+      align-items: flex-start;
+    }
+    .platform-modal.style-illus-2 .modal-title {
+      font-size: 20px;
+      line-height: 28px;
+      text-align: center;
+      flex: 1;
+      padding: 0 24px;
+    }
+    .platform-modal.style-illus-2 .modal-close {
+      position: absolute;
+      right: 24px;
+      top: 24px;
+    }
+
+    .modal-close {
+      width: 24px; height: 24px;
+      border: none; background: transparent;
+      cursor: pointer; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-2); font-size: 20px; line-height: 1;
+      border-radius: var(--radius-sm);
+    }
+    .modal-close:hover { background: var(--fill-muted); }
+
+    .modal-body {
+      flex: 1;
+      overflow: auto;
+      padding: var(--modal-title-body-gap) var(--modal-padding-x) 0;
+    }
+    .platform-modal.body-padding .modal-body {
+      padding-top: var(--modal-title-body-gap);
+    }
+    .platform-modal.no-footer .modal-body {
+      padding-bottom: 24px;
+    }
+    .platform-modal.has-footer .modal-body {
+      padding-bottom: 0;
+    }
+    .platform-modal.closable-only .modal-body {
+      padding: 0;
+    }
+
+    .modal-desc {
+      color: var(--text-2);
+      font-size: 14px;
+      line-height: 20px;
+      margin-bottom: 24px;
+    }
+    .platform-modal.body-padding .modal-desc {
+      margin-top: -16px;
+      margin-bottom: 24px;
+    }
+    .modal-desc:empty { display: none; }
+
+    .modal-footer {
+      height: var(--modal-footer-height);
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .modal-footer.is-hidden { display: none; }
+
+    .btn-cancel, .btn-ok {
+      height: 32px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-cancel { background: var(--fill-muted); color: rgba(28, 31, 35, 0.8); font-weight: 600; }
+    .btn-ok { background: var(--primary); color: #fff; font-weight: 600; min-width: 52px; }
+    .btn-ok.is-danger { background: var(--danger); }
+    /* 插图样式一 Figma 1150:15525 */
+    .platform-modal.style-illus-1 .illus-hero {
+      position: relative;
+      height: 200px;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.05);
+      flex-shrink: 0;
+    }
+    .platform-modal.style-illus-1 .illus-hero-placeholder {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 24px;
+      font-weight: 600;
+      color: #cbcbcb;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .platform-modal.style-illus-1 .modal-close-overlay {
+      position: absolute;
+      top: 17px;
+      right: 16px;
+      width: 24px;
+      height: 24px;
+      padding: 4px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-0);
+      font-size: 16px;
+      line-height: 1;
+    }
+    .platform-modal.style-illus-1 .modal-close-overlay:hover {
+      background: var(--fill-muted);
+    }
+    .platform-modal.style-illus-1 .illus-body {
+      padding: 24px 0 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: #fff;
+    }
+    .platform-modal.style-illus-1 .illus-title {
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 28px;
+      color: #1c1c23;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .platform-modal.style-illus-1 .illus-list {
+      width: 378px;
+      max-width: calc(100% - 48px);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .platform-modal.style-illus-1 .illus-list li {
+      list-style: disc;
+      margin-left: 21px;
+      font-size: 14px;
+      line-height: 20px;
+      color: rgba(28, 28, 35, 0.8);
+    }
+
+    /* 插图样式二 Figma 1150:15778 */
+    .platform-modal.style-illus-2 .modal-body {
+      padding: 0 24px 24px;
+    }
+    .platform-modal.style-illus-2 .illus-sections {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .platform-modal.style-illus-2 .illus-block-subtitle {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 20px;
+      color: rgba(28, 31, 35, 0.8);
+      margin: 0 0 0;
+    }
+    .platform-modal.style-illus-2 .illus-block-desc {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 20px;
+      color: rgba(28, 31, 35, 0.8);
+      margin: 0;
+    }
+    .platform-modal.style-illus-2 .illus-img-box {
+      width: 100%;
+      max-width: 398px;
+      height: 230px;
+      margin: 0 auto;
+      background: #f2f2f2;
+      border-radius: 8px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .platform-modal.style-illus-2 .illus-img-placeholder {
+      font-size: 24px;
+      font-weight: 600;
+      color: #cbcbcb;
+      white-space: nowrap;
+    }
+
+    /* 弹窗表格 — 遵循 InfoQuery.md §2.5 / 2185:84044 */
+    .platform-modal.has-table .modal-body {
+      padding: 8px 24px 0;
+    }
+    .platform-modal.has-table .modal-desc {
+      margin-top: 0;
+      margin-bottom: 24px;
+    }
+    .modal-table-panel {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+    }
+    .modal-table-panel .modal-desc {
+      margin: 0 0 24px;
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--text-2);
+    }
+    .modal-table-toolbar {
+      display: flex;
+      align-items: center;
+      min-height: 32px;
+      margin-bottom: 16px;
+    }
+    .modal-table-search {
+      width: 216px;
+      height: 32px;
+      padding: 6px 12px 6px 36px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      background: var(--fill-muted);
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text-2);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none'%3E%3Ccircle cx='7' cy='7' r='4.5' stroke='rgba(28,31,35,0.35)' stroke-width='1.5'/%3E%3Cpath stroke='rgba(28,31,35,0.35)' stroke-width='1.5' stroke-linecap='round' d='M10.5 10.5L14 14'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: 12px center;
+    }
+    .modal-table-wrap {
+      width: 100%;
+      margin-bottom: 16px;
+      overflow-x: auto;
+    }
+    .platform-modal.has-table .modal-table-wrap {
+      overflow-x: visible;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      min-width: 0;
+    }
+    /* 弹窗表格六列平均分布 */
+    .platform-modal.has-table .data-table col {
+      width: calc(100% / 6);
+    }
+    .data-table thead th {
+      height: 36px;
+      padding: 8px 12px;
+      text-align: left;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-2);
+      background: var(--fill-muted);
+      vertical-align: middle;
+    }
+    .data-table tbody td {
+      min-height: 64px;
+      height: auto;
+      padding: 16px 12px;
+      border-bottom: 1px solid rgba(28, 31, 35, 0.08);
+      vertical-align: middle;
+      font-size: 14px;
+      color: var(--text-0);
+      box-sizing: border-box;
+    }
+    .data-table tbody tr { min-height: 64px; }
+    .cell-media {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .cell-logo {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      background: #2e3238;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cell-logo svg { width: 22px; height: 22px; display: block; }
+    .cell-media span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .state-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 20px;
+      color: #171a1c;
+    }
+    .state-tag::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .state-tag[data-state="Pending"]::before { background: #a7abb0; }
+    .state-tag[data-state="underway"]::before { background: #f0b114; }
+    .state-tag[data-state="succeed"]::before { background: #3bb346; }
+    .state-tag[data-state="Effective"]::before { background: #1c5cfb; }
+    .state-tag[data-state="Failed"]::before { background: #f93920; }
+    /* Tag Small §2.8.3 — 表格标签列（与单个能力列表一致） */
+    .ui-tag-sm {
+      display: inline-flex;
+      align-items: center;
+      height: 20px;
+      padding: 4px 6px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 16px;
+      white-space: nowrap;
+    }
+    .ui-tag-sm[data-state="Pending"] { background: rgba(136, 141, 146, 0.15); color: #41464c; }
+    .ui-tag-sm[data-state="underway"] { background: rgba(252, 151, 0, 0.15); color: #b24e00; }
+    .ui-tag-sm[data-state="succeed"] { background: rgba(59, 179, 70, 0.15); color: #178323; }
+    .ui-tag-sm[data-state="Effective"] { background: rgba(28, 92, 251, 0.15); color: #1249d2; }
+    .ui-tag-sm[data-state="Failed"] { background: rgba(249, 57, 32, 0.15); color: #d52515; }
+    .data-table tbody td.col-action { background: var(--bg-white); }
+    .cell-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+      min-height: 32px;
+    }
+    .action-link {
+      color: var(--primary);
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 20px;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: inherit;
+    }
+    .table-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 32px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .table-footer .summary {
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--text-2);
+      white-space: nowrap;
+    }
+    .table-pagination {
+      display: flex;
+      align-items: center;
+      margin-left: auto;
+    }
+    .table-pagination .page-btn {
+      min-width: 32px;
+      width: 32px;
+      height: 32px;
+      margin: 0 4px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      font-size: 14px;
+      line-height: 32px;
+      color: var(--text-0);
+      cursor: pointer;
+      font-family: inherit;
+      padding: 0;
+    }
+    .table-pagination .page-btn:hover:not(:disabled) {
+      background: var(--fill-muted);
+    }
+    .table-pagination .page-btn.active {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .table-pagination .page-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+    .table-pagination .page-btn.nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Form in modal — 控件宽度随弹窗尺寸自适应，右缘与底栏按钮对齐 */
+    .modal-form {
+      width: 100%;
+    }
+    .modal-form .form-row {
+      display: flex; align-items: flex-start; gap: 8px; margin-bottom: 16px;
+    }
+    .modal-form .form-row:last-child { margin-bottom: 0; }
+    .modal-form .form-label {
+      width: 145px; flex-shrink: 0;
+      font-weight: 400; line-height: 32px;
+      color: var(--text-0);
+    }
+    .modal-form .form-control { flex: 1; min-width: 0; max-width: 100%; }
+    .modal-form .ctrl,
+    .modal-form .field-select {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: 32px;
+      box-sizing: border-box;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      background-color: var(--fill-muted);
+      font-family: inherit;
+      font-size: 14px;
+    }
+    .modal-form .ctrl {
+      padding: 6px 12px;
+      color: var(--text-0);
+    }
+    /* 选择框 — 样式同 InfoQuery.md §2.5，宽度随弹窗适配 */
+    .modal-form .field-select {
+      padding: 0 32px 0 12px;
+      color: var(--text-2);
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none'%3E%3Cpath d='M4 6l4 4 4-4' stroke='%232E3238' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 8px center;
+    }
+    .modal-form .radio-group { display: flex; gap: 16px; min-height: 32px; align-items: center; }
+    .modal-form .radio-group label { display: flex; align-items: center; gap: 6px; font-weight: 400; }
+
+  

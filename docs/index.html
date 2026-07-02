@@ -1,0 +1,2090 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>全端经营能力 — 抖音开放平台</title>
+  <link rel="stylesheet" href="Games-design-skill/assets/layout-shell.css" />
+  <link id="business-css" rel="stylesheet" href="Games-design-skill/assets/capability-center.css" />
+  <link id="business-css-extra" rel="stylesheet" href="" disabled />
+  <link rel="preload" href="Games-design-skill/assets/capability-intro.css" as="style" />
+  <style>
+    .content-area.is-route-pending { visibility: hidden; }
+    body.is-route-switching #form-footer { visibility: hidden; }
+    .content-area.has-form-footer { padding-bottom: 96px !important; }
+    body[data-variant="collection"] .card.intro .meta-row.force-show { display: flex !important; }
+    #onboard-root { padding: 0; }
+    #onboard-root .section-title { margin: 0 0 16px; font-size: 18px; font-weight: 600; line-height: 24px; }
+    #onboard-root .form-desc { margin: 0 0 24px; color: rgba(28,31,35,0.6); font-size: 14px; line-height: 20px; }
+    .onboard-agreement { max-height: 260px; overflow-y: auto; padding: 16px; background: #f9f9f9; border-radius: 8px; font-size: 13px; line-height: 1.7; color: rgba(28,31,35,0.75); margin: 0 0 24px; }
+    .onboard-agreement p { margin: 0 0 12px; }
+    .onboard-agreement p:last-child { margin-bottom: 0; }
+    /* Semi Steps basic 横向步骤条（对齐 @douyinfe/semi-ui Steps type=basic） */
+    .semi-steps-basic { display: flex; flex-flow: row nowrap; margin-bottom: 32px; width: 100%; }
+    .semi-steps-basic .semi-steps-item { position: relative; display: inline-block; flex: 1; overflow: hidden; padding-left: 16px; vertical-align: top; }
+    .semi-steps-basic .semi-steps-item:first-child { padding-left: 0; }
+    .semi-steps-basic .semi-steps-item:last-child { flex: none; }
+    .semi-steps-basic .semi-steps-item-container { display: flex; align-items: flex-start; }
+    .semi-steps-basic .semi-steps-item-left { display: flex; align-items: center; justify-content: center; margin-right: 8px; height: 24px; flex-shrink: 0; }
+    .semi-steps-basic .semi-steps-item-icon { display: flex; align-items: center; height: 24px; }
+    .semi-steps-basic .semi-steps-item-number-icon { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; font-size: 14px; font-weight: 600; line-height: 20px; }
+    .semi-steps-basic .semi-steps-item-title { position: relative; display: inline-flex; align-items: center; min-height: 24px; padding-right: 16px; margin-bottom: 0; }
+    .semi-steps-basic .semi-steps-item-title-text { font-size: 14px; font-weight: 600; line-height: 24px; color: #1c1f23; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+    .semi-steps-basic .semi-steps-item-title::after { content: ""; position: absolute; top: 50%; left: 100%; display: block; width: 9999px; height: 1px; background: rgba(28,31,35,0.08); }
+    .semi-steps-basic .semi-steps-item:last-child .semi-steps-item-title::after { display: none; }
+    .semi-steps-basic .semi-steps-item-done .semi-steps-item-title::after { background: #1c5cfb; }
+    .semi-steps-basic .semi-steps-item-wait .semi-steps-item-title-text { color: rgba(28,31,35,0.6); }
+    .semi-steps-basic .semi-steps-item-wait .semi-steps-item-number-icon { background: rgba(46,50,56,0.05); color: rgba(28,31,35,0.6); }
+    .semi-steps-basic .semi-steps-item-process .semi-steps-item-number-icon { background: #1c5cfb; color: #fff; }
+    .semi-steps-basic .semi-steps-item-finish .semi-steps-tick { width: 24px; height: 24px; display: block; flex-shrink: 0; }
+    .onboard-action-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 8px; }
+    .onboard-action-row .choice-group { flex: 1; min-width: 0; }
+    .onboard-action-row .btn-primary { flex-shrink: 0; }
+    .onboard-step3-cards { display: flex; flex-direction: column; gap: 16px; }
+    .onboard-step3-card { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin: 0; border: 1px solid rgba(28,31,35,0.08); border-radius: 12px; padding: 20px 24px; background: #fff; }
+    .onboard-step3-card .step3-body { flex: 1; min-width: 0; }
+    .onboard-step3-card .section-title { margin: 0 0 4px; font-size: 16px; font-weight: 600; line-height: 22px; }
+    .onboard-step3-card .desc { margin: 0; color: rgba(28,31,35,0.6); font-size: 14px; line-height: 20px; }
+    .onboard-step3-card .btn-primary { flex-shrink: 0; }
+    .toast-msg { position: fixed; top: 80px; left: 50%; transform: translateX(-50%); background: #1c1f23; color: #fff; padding: 10px 20px; border-radius: 6px; font-size: 14px; z-index: 9999; display: none; }
+
+/* Semi Select / DatePicker / TimePicker 静态还原（对齐 semi-ui-skills + semi-mcp） */
+.semi-select-static { position: relative; display: inline-block; vertical-align: middle; font-family: inherit; }
+.semi-select-static .semi-select-selection {
+  display: flex; align-items: center; height: 32px; padding: 0 32px 0 12px;
+  background: rgba(46,50,56,0.05); border: 1px solid transparent; border-radius: 3px;
+  cursor: pointer; user-select: none; box-sizing: border-box;
+}
+.semi-select-static .semi-select-selection:hover { background: rgba(46,50,56,0.08); }
+.semi-select-static.is-open .semi-select-selection { border-color: #1c5cfb; background: #fff; }
+.semi-select-static .semi-select-selection-text { flex: 1; font-size: 14px; line-height: 20px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.semi-select-static .semi-select-selection-placeholder { color: rgba(28,31,35,0.6); }
+.semi-select-static .semi-select-selection-value { color: #1c1f23; }
+.semi-select-static .semi-select-arrow { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); display: flex; pointer-events: none; }
+.semi-select-static.is-open .semi-select-arrow { transform: translateY(-50%) rotate(180deg); }
+.semi-select-static .semi-select-dropdown {
+  position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 1050;
+  background: #fff; border-radius: 3px; box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+  max-height: 270px; overflow-y: auto; padding: 4px 0;
+}
+.semi-select-static .semi-select-option {
+  padding: 8px 12px; font-size: 14px; line-height: 20px; color: #1c1f23; cursor: pointer;
+}
+.semi-select-static .semi-select-option:hover { background: rgba(46,50,56,0.05); }
+.semi-select-static .semi-select-option.is-selected { color: #1c5cfb; font-weight: 600; background: #eaf5ff; }
+.semi-datepicker-static, .semi-timepicker-static {
+  position: relative; display: flex; align-items: center; width: 100%; height: 32px;
+  padding: 0 32px 0 12px; background: rgba(46,50,56,0.05); border: 1px solid transparent;
+  border-radius: 3px; cursor: pointer; box-sizing: border-box; font-size: 14px;
+}
+.semi-datepicker-static:hover, .semi-timepicker-static:hover { background: rgba(46,50,56,0.08); }
+.semi-datepicker-static.is-open, .semi-timepicker-static.is-open { border-color: #1c5cfb; background: #fff; }
+.semi-datepicker-static .semi-dp-placeholder, .semi-timepicker-static .semi-tp-placeholder { color: rgba(28,31,35,0.6); flex: 1; }
+.semi-datepicker-static .semi-dp-value, .semi-timepicker-static .semi-tp-value { color: #1c1f23; flex: 1; }
+.semi-datepicker-static .semi-dp-sep { color: rgba(28,31,35,0.6); margin: 0 4px; flex: none; }
+.semi-datepicker-static .semi-dp-suffix, .semi-timepicker-static .semi-tp-suffix {
+  position: absolute; right: 0; top: 0; bottom: 0; width: 32px;
+  display: inline-flex; align-items: center; justify-content: center; pointer-events: none;
+}
+.semi-datepicker-static .semi-dp-panel, .semi-timepicker-static .semi-tp-panel {
+  position: absolute; top: calc(100% + 4px); left: 0; z-index: 1050; min-width: 280px;
+  background: #fff; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,0.1); padding: 12px;
+}
+.semi-datepicker-static .semi-dp-panel input[type="datetime-local"],
+.semi-datepicker-static .semi-dp-panel input[type="date"],
+.semi-timepicker-static .semi-tp-panel input[type="time"] {
+  width: 100%; height: 32px; padding: 4px 8px; border: 1px solid rgba(28,31,35,0.08);
+  border-radius: 3px; font-size: 14px; font-family: inherit; box-sizing: border-box;
+}
+.semi-datepicker-static.semi-dp-range { padding: 0 32px 0 8px; gap: 4px; }
+.semi-datepicker-static.semi-dp-range .semi-dp-start,
+.semi-datepicker-static.semi-dp-range .semi-dp-end { flex: 1; text-align: center; padding: 0 4px; }
+.filter-row .semi-select-static { width: 216px; }
+.list-toolbar .semi-select-static { width: 216px; flex-shrink: 0; }
+.form-control-col .semi-select-static { width: 100%; display: block; }
+.onboard-root .semi-select-static,
+#onboard-root .semi-select-static { width: 100%; display: block; }
+/* 录入页 DatePicker：样式全部由 info-input.css 提供，禁止覆盖 .ctrl-suffix-wrap */
+[data-role="native-picker"] {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+</style>
+</head>
+<body data-variant="single">
+<header class="header">
+  <div class="header-left">
+    <div class="logo">
+      <svg viewBox="0 0 131.947 23.9475" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+        <path d="M67.0093 3.13313H131.947V21.855H67.0093L62.393 12.495L67.0093 3.13313Z" fill="var(--fill-0,black)"/>
+        <path d="M17.4119 4.79438C16.7741 4.3715 16.227 3.82119 15.8036 3.17666C15.3802 2.53214 15.0893 1.80677 14.9484 1.04438C14.8863 0.699849 14.8549 0.350303 14.8546 7.62939e-06H10.81V16.5C10.7745 17.3913 10.4032 18.2343 9.77334 18.8532C9.14351 19.4722 8.30378 19.8194 7.42915 19.8225C6.88075 19.822 6.34068 19.6856 5.85543 19.425C5.30704 19.1321 4.84762 18.6918 4.52683 18.1518C4.20604 17.6118 4.03611 16.9926 4.03539 16.3613C4.03685 15.4439 4.39493 14.5646 5.03112 13.9161C5.66731 13.2676 6.52968 12.9029 7.42915 12.9019C7.76853 12.9027 8.10579 12.9565 8.42925 13.0613V8.85938C8.098 8.81061 7.76383 8.78554 7.42915 8.78438C5.45942 8.78637 3.57091 9.58528 2.1781 11.0058C0.785291 12.4263 0.00195136 14.3524 4.50623e-06 16.3613C-0.00131226 17.5805 0.285971 18.7821 0.837446 19.8639C1.38892 20.9457 2.18829 21.8757 3.16763 22.575C4.41393 23.4699 5.90129 23.9493 7.42547 23.9475C9.39505 23.945 11.2833 23.146 12.676 21.7256C14.0687 20.3051 14.8522 18.3794 14.8546 16.3706V7.99688C16.4903 9.19636 18.4546 9.84053 20.4692 9.83813V5.71313C19.3842 5.71636 18.3218 5.39709 17.4119 4.79438Z" fill="var(--fill-0,black)"/>
+        <path d="M27.231 4.20004V17.6738C27.2391 17.7744 27.2262 17.8756 27.1933 17.9707C27.1603 18.0659 27.108 18.1529 27.0398 18.226C26.9716 18.2991 26.889 18.3567 26.7974 18.395C26.7059 18.4333 26.6074 18.4514 26.5085 18.4482H25.3337V20.385H27.0876C28.4241 20.385 29.2367 19.5919 29.2367 18.1538V4.20004H27.231ZM31.0917 11.85L25.3264 12.735V14.7263L31.0917 13.8413V11.85ZM31.0917 6.87378H25.3264V8.77129H31.0917V6.87378ZM40.0376 20.6794V4.20004H37.9583V20.6813L40.0376 20.6794ZM36.7559 12.075V10.1382L32.4191 9.34504V11.2988L36.7559 12.075ZM36.7559 7.92754V5.97191L32.4191 5.17879V7.13441L36.7559 7.92754ZM41.5359 13.7532L31.7774 14.6363V16.59L41.5359 15.7238V13.7532Z" fill="var(--fill-0,black)"/>
+        <path d="M59.8247 9.88876H43.378V11.7319H59.8247V9.88876ZM54.2414 10.3125H56.3905L56.9145 8.06251H54.7469L54.2414 10.3125ZM43.7218 7.27126H59.4809V5.42813H52.9213L52.6327 4.26751H50.4634L50.7704 5.42813H43.7218V7.27126ZM46.8858 10.3125H49.0349L48.5293 8.06251H46.3783L46.8858 10.3125ZM46.1504 17.4375H57.1369V15.75H46.1504V17.4375ZM47.2534 18.7275C47.1315 18.729 47.0139 18.6814 46.9262 18.5951C46.8384 18.5087 46.7875 18.3906 46.7846 18.2663V15.0225C46.7841 14.9595 46.7959 14.897 46.8193 14.8387C46.8427 14.7803 46.8771 14.7273 46.9207 14.6827C46.9643 14.638 47.0162 14.6026 47.0733 14.5786C47.1304 14.5545 47.1917 14.5423 47.2534 14.5425H55.964C56.0259 14.542 56.0873 14.5541 56.1447 14.578C56.202 14.602 56.2541 14.6373 56.2979 14.682C56.3417 14.7267 56.3763 14.7798 56.3998 14.8382C56.4233 14.8967 56.4351 14.9593 56.4346 15.0225V18.2663C56.4317 18.3909 56.3806 18.5094 56.2925 18.5958C56.2043 18.6822 56.0862 18.7295 55.964 18.7275H47.2534ZM46.5181 20.6025H56.6994C57.8741 20.6025 58.5084 19.9575 58.5084 18.7594V14.5894C58.5084 13.3913 57.8741 12.7463 56.6994 12.7463H46.507C45.3323 12.7463 44.6998 13.3913 44.6998 14.5894V18.7725C44.7035 19.9706 45.3359 20.6156 46.5107 20.6156L46.5181 20.6025Z" fill="var(--fill-0,black)"/>
+        <path d="M71.2433 7.74753H83.1104V6.07504H71.2433V7.74753ZM70.6329 12.9807H83.7244V11.3119H70.6366L70.6329 12.9807ZM71.0649 19.245C74.3502 17.7882 75.4367 14.5575 75.4367 9.84191V6.97504H73.7105V10.1288C73.7105 13.3294 73.2508 15.7875 71.0649 17.1207V19.245ZM79.4225 19.1832H81.1322V6.97504H79.4225V19.1832Z" fill="var(--fill-0,white)"/>
+        <path d="M92.218 11.4019C93.6446 10.6519 94.6263 8.86874 94.6263 5.74499H93.1004C93.1004 7.48874 92.832 8.41499 92.2235 9.09749L92.218 11.4019ZM94.2991 8.45999L98.6709 8.47499V6.89811H94.2991V8.45999ZM98.7996 19.1231V17.3625C96.3747 16.6125 94.8727 14.175 94.5455 11.1131H93.06C93.3928 15.33 95.5327 18.3337 98.7996 19.1231ZM92.4055 19.1231C95.2459 17.94 97.9374 15.9075 97.9374 9.49124V8.97561H96.3159V9.49124C96.3159 14.4056 94.6502 16.2562 92.4055 17.3025V19.1231ZM85.6529 19.0912C87.8241 17.7262 88.7617 15.0881 88.7617 12.1294V8.51249H87.1696V11.94C87.1696 14.1544 86.5905 15.8231 85.6529 16.6575V19.0912ZM90.1148 11.7787V16.86C90.1148 17.1337 89.9953 17.3156 89.7287 17.3156H88.8959V18.8625H90.3373C91.2455 18.8625 91.7363 18.3619 91.7363 17.4375V11.3569C91.7363 10.5525 91.2896 10.0987 90.5009 10.0987H88.008L87.9638 11.5237H89.8519C89.8861 11.5196 89.9207 11.5233 89.9532 11.5347C89.9857 11.5461 90.0153 11.5649 90.0397 11.5896C90.0641 11.6143 90.0827 11.6443 90.0941 11.6774C90.1055 11.7105 90.1095 11.7458 90.1056 11.7806L90.1148 11.7787ZM88.1367 7.97436H89.6681L89.1919 5.74499H87.5851L88.1367 7.97436ZM91.9735 7.09499H85.6529V8.65686H91.9735V7.09499Z" fill="var(--fill-0,white)"/>
+        <path d="M111.034 12.0844L112.062 8.41316H110.187L109.161 12.0844H111.034ZM102.782 12.0844H104.655L103.629 8.41316H101.756L102.782 12.0844ZM101.057 7.71566H112.924V6.07504H101.057V7.71566ZM100.454 14.4038H113.54V12.7669H100.454V14.4038ZM106.12 19.1775H107.859V6.92628H106.12V19.1775Z" fill="var(--fill-0,white)"/>
+        <path d="M128.161 9.63752L126.926 7.25627H125.038L126.658 10.5619L127.507 9.8794H117.528L120.427 5.8294H118.419L115.564 9.74252C115 10.5169 115.445 11.5481 116.59 11.5481H127.031C128.071 11.5388 128.65 10.575 128.161 9.63752ZM118.197 17.3869C118.097 17.3889 118 17.3507 117.928 17.2805C117.855 17.2104 117.812 17.1139 117.809 17.0119V14.7619C117.809 14.71 117.819 14.6585 117.838 14.6105C117.858 14.5625 117.886 14.5189 117.922 14.4822C117.958 14.4456 118.001 14.4167 118.048 14.3971C118.096 14.3775 118.146 14.3677 118.197 14.3682H125.588C125.638 14.3679 125.689 14.3779 125.736 14.3976C125.783 14.4173 125.825 14.4463 125.861 14.4829C125.897 14.5195 125.925 14.563 125.945 14.6109C125.964 14.6588 125.974 14.7101 125.974 14.7619V17.0119C125.97 17.1135 125.928 17.2097 125.856 17.2799C125.784 17.35 125.687 17.3884 125.588 17.3869H118.197ZM117.543 19.0557H126.242C127.209 19.0557 127.729 18.525 127.729 17.5388V14.2388C127.729 13.2525 127.209 12.7219 126.242 12.7219H117.552C116.585 12.7219 116.064 13.2525 116.064 14.2388V17.5294C116.055 18.5156 116.576 19.0463 117.552 19.0463L117.543 19.0557Z" fill="var(--fill-0,white)"/>
+      </svg>
+    </div>
+
+    <ul class="nav-tabs">
+      <li>首页</li>
+      <li>解决方案</li>
+      <li>客户案例</li>
+      <li>文档<span class="nav-chevron"><svg viewBox="0 0 6 4" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M5.83961 3.81916C5.62575 4.06028 5.27902 4.06028 5.06517 3.81916L3 1.49064L0.93483 3.81916C0.720975 4.06028 0.374247 4.06028 0.160391 3.81916C-0.0534638 3.57803 -0.0534638 3.18709 0.160391 2.94596L2.61278 0.180845C2.82664 -0.0602815 3.17336 -0.0602815 3.38722 0.180845L5.83961 2.94596C6.05346 3.18709 6.05346 3.57803 5.83961 3.81916Z" fill="rgba(0,0,0,0.75)"/></svg></span></li>
+      <li>学堂</li>
+      <li>社区</li>
+      <li>服务市场</li>
+      <li>支持与服务<span class="nav-chevron"><svg viewBox="0 0 6 4" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M5.83961 3.81916C5.62575 4.06028 5.27902 4.06028 5.06517 3.81916L3 1.49064L0.93483 3.81916C0.720975 4.06028 0.374247 4.06028 0.160391 3.81916C-0.0534638 3.57803 -0.0534638 3.18709 0.160391 2.94596L2.61278 0.180845C2.82664 -0.0602815 3.17336 -0.0602815 3.38722 0.180845L5.83961 2.94596C6.05346 3.18709 6.05346 3.57803 5.83961 3.81916Z" fill="rgba(0,0,0,0.75)"/></svg></span></li>
+      <li>合作平台<span class="nav-chevron"><svg viewBox="0 0 6 4" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M5.83961 3.81916C5.62575 4.06028 5.27902 4.06028 5.06517 3.81916L3 1.49064L0.93483 3.81916C0.720975 4.06028 0.374247 4.06028 0.160391 3.81916C-0.0534638 3.57803 -0.0534638 3.18709 0.160391 2.94596L2.61278 0.180845C2.82664 -0.0602815 3.17336 -0.0602815 3.38722 0.180845L5.83961 2.94596C6.05346 3.18709 6.05346 3.57803 5.83961 3.81916Z" fill="rgba(0,0,0,0.75)"/></svg></span></li>
+    </ul>
+  </div>
+
+  <div class="header-right">
+    <div class="search-input">
+      <span>输入关键词搜索</span>
+      <svg class="search-icon" viewBox="0 0 16 16" fill="none">
+        <circle cx="7" cy="7" r="4.5" stroke="rgba(0,0,0,0.4)" stroke-width="1.5"/>
+        <line x1="10.5" y1="10.5" x2="14" y2="14" stroke="rgba(0,0,0,0.4)" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <span class="console-btn">控制台</span>
+    <div class="user-block">
+      <div class="user-bell">
+        <svg viewBox="0 0 15.1704 17.6667" fill="none" preserveAspectRatio="xMidYMid meet">
+          <path d="M0.262402 12.0529C-0.448745 13.1907 0.36928 14.6667 1.71107 14.6667H4.34468L4.34493 14.67H10.8255L10.8257 14.6667H13.4593C14.8011 14.6667 15.6191 13.1907 14.908 12.0529L13.9098 10.4558C13.4798 9.7679 13.2518 8.97299 13.2518 8.16176V6.5C13.2518 4.09178 11.7508 2.03676 9.63379 1.21544C9.23774 0.491194 8.46883 0 7.58518 0C6.70154 0 5.93262 0.491195 5.53657 1.21544C3.41959 2.03676 1.91851 4.09178 1.91851 6.5V8.16176C1.91851 8.973 1.69054 9.7679 1.26058 10.4558L0.262402 12.0529Z" fill="#262D34" fill-opacity="0.75"/>
+          <path d="M7.58521 17.6667C6.31268 17.6667 5.21098 16.9353 4.67748 15.87H10.4929C9.95943 16.9353 8.85773 17.6667 7.58521 17.6667Z" fill="#262D34" fill-opacity="0.75"/>
+        </svg>
+      </div>
+      <div class="user-badge">99+</div>
+      <div class="user-name-row">
+        <span>Sally07…</span>
+        <div class="user-chevron-wrap">
+          <svg viewBox="0 0 16 16" fill="none">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M11.7862 10.4255C11.501 10.747 11.0387 10.747 10.7536 10.4255L8.00002 7.32085L5.24646 10.4255C4.96132 10.747 4.49902 10.747 4.21388 10.4255C3.92874 10.104 3.92874 9.58278 4.21388 9.26128L7.48373 5.57446C7.76887 5.25296 8.23117 5.25296 8.51631 5.57446L11.7862 9.26128C12.0713 9.58278 12.0713 10.104 11.7862 10.4255Z" fill="#262D34"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="layout-body">
+
+  <div class="sidebar-column">
+  <aside class="sidebar">
+
+    <div class="app-switcher">
+      <div class="app-switcher-info">
+        <div class="app-avatar">
+          <div class="avatar-bg" aria-hidden="true"></div>
+          <div class="avatar-overlay"></div>
+        </div>
+        <div class="app-meta">
+          <div class="app-name">航海王热血航线</div>
+          <div class="app-id-row">
+            <span class="app-id">AppID:32193237437…</span>
+            <svg class="copy-icon" viewBox="0 0 16 16" fill="none">
+              <path d="M4.33301 4.1432V2.60352C4.33301 2.08575 4.75273 1.66602 5.27051 1.66602H13.3955C13.9133 1.66602 14.333 2.08575 14.333 2.60352V10.7285C14.333 11.2463 13.9133 11.666 13.3955 11.666H11.8384" stroke="var(--stroke-0,#1C5CFB)" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M10.7295 4.33398H2.60449C2.08673 4.33398 1.66699 4.75372 1.66699 5.27148V13.3965C1.66699 13.9143 2.08673 14.334 2.60449 14.334H10.7295C11.2473 14.334 11.667 13.9143 11.667 13.3965V5.27148C11.667 4.75372 11.2473 4.33398 10.7295 4.33398Z" stroke="var(--stroke-0,#1C5CFB)" stroke-width="1.33" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <svg class="switch-icon" viewBox="0 0 16 16" fill="none">
+        <defs><clipPath id="cp-sw"><rect width="16" height="16" fill="white"/></clipPath></defs>
+        <g clip-path="url(#cp-sw)">
+          <path d="M3.334 2.666L1.334 4.666L3.334 6.666" stroke="#888D92" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M12.666 9.334L14.666 11.334L12.666 13.334" stroke="#888D92" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M1.334 4.666H14.667" stroke="#888D92" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M1.334 11.334H14.667" stroke="#888D92" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </svg>
+    </div>
+
+    <nav class="nav-menu" id="navMenu">
+
+      <div class="nav-group" data-group="overview" data-no-children>
+        <div class="nav-group-inner">
+          <div class="nav-icon">
+            <svg viewBox="0 0 44 44" fill="none" preserveAspectRatio="xMidYMid meet">
+              <rect x="2" y="2" width="40" height="40" rx="3" stroke="var(--stroke-0)" stroke-width="4" stroke-linejoin="round"/>
+              <rect x="10" y="10" width="8" height="8" stroke="var(--stroke-0)" stroke-width="4" stroke-linejoin="round"/>
+              <rect x="10" y="26" width="8" height="8" stroke="var(--stroke-0)" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M26 26H34M26 34H34M26 10H34M26 18H34" stroke="var(--stroke-0)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="nav-group-label">总览</span>
+        </div>
+      </div>
+
+      <div class="nav-group" data-group="manage">
+        <div class="nav-group-inner">
+          <div class="nav-icon">
+            <svg viewBox="0 0 16.7811 18.3016" fill="none" preserveAspectRatio="xMidYMid meet">
+              <path d="M15.9461 5.63188C15.9461 5.18028 15.7025 4.7638 15.3089 4.54241L9.00338 0.99553C8.62286 0.78149 8.15825 0.78149 7.77773 0.995531L1.47217 4.54241C1.07858 4.7638 0.835 5.18028 0.835 5.63187V12.6698C0.835 13.1213 1.07858 13.5378 1.47217 13.7592L7.77773 17.3061C8.15825 17.5201 8.62286 17.5201 9.00338 17.3061L15.3089 13.7592C15.7025 13.5378 15.9461 13.1213 15.9461 12.6698V5.63188Z" stroke="var(--stroke-0)" stroke-width="1.67"/>
+              <path d="M1.21787 5.10587L8.3906 9.15075M8.39053 16.7064V9.15082M15.4738 4.90082L8.39053 9.15082" stroke="var(--stroke-0)" stroke-width="1.67" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="nav-group-label">管理</span>
+        </div>
+        <div class="nav-arrow">
+          <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M7.19824 5.06559C7.58876 4.67507 8.22275 4.67507 8.61328 5.06559L13.0908 9.54411C13.4813 9.93463 13.4813 10.5676 13.0908 10.9582C12.7003 11.3484 12.0672 11.3486 11.6768 10.9582L7.90624 7.18669L4.13476 10.9582C3.74434 11.3486 3.11124 11.3484 2.7207 10.9582C2.33018 10.5677 2.33018 9.93464 2.7207 9.54411L7.19824 5.06559Z" fill="var(--fill-0,#6B7075)"/>
+          </svg>
+        </div>
+      </div>
+      <div class="nav-children" data-children="manage">
+        <div class="nav-item" data-item="版本管理"><span class="item-label">版本管理</span></div>
+        <div class="nav-item" data-item="用户反馈"><span class="item-label">用户反馈</span></div>
+        <div class="nav-item" data-item="信用分"><span class="item-label">信用分</span></div>
+      </div>
+
+      <div class="nav-group active" data-group="operations">
+        <div class="nav-group-inner">
+          <div class="nav-icon">
+            <svg viewBox="0 0 20 20" fill="none">
+              <g transform="translate(5.111,15.749)"><path d="M0.515 0.655C1.720 1.602 3.239 2.167 4.890 2.167C6.541 2.167 8.061 1.602 9.265 0.655" stroke="var(--stroke-0)" stroke-width="1.667" stroke-linecap="round"/></g>
+              <g transform="translate(2.082,3.265)"><path d="M5.833 0.797C2.938 1.686 0.833 4.382 0.833 7.569C0.833 8.371 0.967 9.141 1.212 9.860" stroke="var(--stroke-0)" stroke-width="1.667" stroke-linecap="round"/></g>
+              <g transform="translate(11.839,3.265)"><path d="M0.245 0.797C3.140 1.686 5.245 4.382 5.245 7.569C5.245 8.371 5.111 9.141 4.866 9.860" stroke="var(--stroke-0)" stroke-width="1.667" stroke-linecap="round"/></g>
+              <g transform="translate(12.917,12.082)"><path d="M5 2.917A2.083 2.083 0 112.917 0.833 2.083 2.083 0 015 2.917Z" stroke="var(--stroke-0)" stroke-width="1.667" stroke-linecap="round" stroke-linejoin="round"/></g>
+              <g transform="translate(1.251,12.082)"><path d="M5 2.917A2.083 2.083 0 112.917 0.833 2.083 2.083 0 015 2.917Z" stroke="var(--stroke-0)" stroke-width="1.667" stroke-linecap="round" stroke-linejoin="round"/></g>
+              <g transform="translate(7.082,0.832)"><path d="M5 2.917A2.083 2.083 0 112.917 0.833 2.083 2.083 0 015 2.917Z" stroke="var(--stroke-0)" stroke-width="1.667" stroke-linecap="round" stroke-linejoin="round"/></g>
+            </svg>
+          </div>
+          <span class="nav-group-label">运营</span>
+        </div>
+        <div class="nav-arrow">
+          <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M7.19824 5.06559C7.58876 4.67507 8.22275 4.67507 8.61328 5.06559L13.0908 9.54411C13.4813 9.93463 13.4813 10.5676 13.0908 10.9582C12.7003 11.3484 12.0672 11.3486 11.6768 10.9582L7.90624 7.18669L4.13476 10.9582C3.74434 11.3486 3.11124 11.3484 2.7207 10.9582C2.33018 10.5677 2.33018 9.93464 2.7207 9.54411L7.19824 5.06559Z" fill="var(--fill-0,#6B7075)"/>
+          </svg>
+        </div>
+      </div>
+      <div class="nav-children open" data-children="operations">
+        <div class="nav-item active" data-item="能力中心" data-route="capability-center"><span class="item-label">能力中心</span></div>
+        <div class="nav-item" data-item="抖音开放能力"><span class="item-label">抖音开放能力</span></div>
+        <div class="nav-item" data-item="功能"><span class="item-label">功能</span></div>
+      </div>
+
+      <div class="nav-group" data-group="data">
+        <div class="nav-group-inner">
+          <div class="nav-icon">
+            <svg viewBox="0 0 17.5997 17.6003" fill="none" preserveAspectRatio="xMidYMid meet">
+              <path d="M5.73777 1.40749C4.75997 1.81295 3.88 2.40675 3.14311 3.14363C1.69541 4.59133 0.799992 6.59131 0.799992 8.80043C0.799992 13.2187 4.38168 16.8003 8.79991 16.8003C11.009 16.8003 13.009 15.9049 14.4567 14.4572C15.1936 13.7203 15.7874 12.8404 16.1928 11.8626" stroke="var(--stroke-0)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8.79975 8.79991H16.7997C16.7997 4.38168 13.218 0.799992 8.79975 0.799992L8.79975 8.79991Z" stroke="var(--stroke-0)" stroke-width="1.6" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="nav-group-label">数据</span>
+        </div>
+        <div class="nav-arrow">
+          <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M7.19824 5.06559C7.58876 4.67507 8.22275 4.67507 8.61328 5.06559L13.0908 9.54411C13.4813 9.93463 13.4813 10.5676 13.0908 10.9582C12.7003 11.3484 12.0672 11.3486 11.6768 10.9582L7.90624 7.18669L4.13476 10.9582C3.74434 11.3486 3.11124 11.3484 2.7207 10.9582C2.33018 10.5677 2.33018 9.93464 2.7207 9.54411L7.19824 5.06559Z" fill="var(--fill-0,#6B7075)"/>
+          </svg>
+        </div>
+      </div>
+      <div class="nav-children" data-children="data">
+        <div class="nav-item" data-item="用户分析"><span class="item-label">用户分析</span></div>
+        <div class="nav-item" data-item="性能分析"><span class="item-label">性能分析</span></div>
+        <div class="nav-item" data-item="自定义分析"><span class="item-label">自定义分析</span></div>
+      </div>
+
+      <div class="nav-group" data-group="commerce">
+        <div class="nav-group-inner">
+          <div class="nav-icon">
+            <svg viewBox="0 0 18.67 18.7789" fill="none" preserveAspectRatio="xMidYMid meet">
+              <path d="M6.97343 5.57824L9.33437 8.41137L11.6953 5.57824" stroke="var(--stroke-0)" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M2.25158 4.63383C2.25158 4.63383 5.793 -0.796371 11.9314 1.32849C18.0699 3.45336 17.8338 9.59181 17.8338 9.59181" stroke="var(--stroke-0)" stroke-width="1.67" stroke-linecap="round"/>
+              <path d="M16.4172 14.0776C16.4172 14.0776 13.5841 19.2717 7.20955 17.6191C0.835 15.9664 0.835 9.35576 0.835 9.35576" stroke="var(--stroke-0)" stroke-width="1.67" stroke-linecap="round"/>
+              <path d="M6.50126 11.2445H12.1675M6.50126 8.41138H12.1675M9.33442 8.41138V14.0776" stroke="var(--stroke-0)" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="nav-group-label">商业化</span>
+        </div>
+        <div class="nav-arrow">
+          <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M7.19824 5.06559C7.58876 4.67507 8.22275 4.67507 8.61328 5.06559L13.0908 9.54411C13.4813 9.93463 13.4813 10.5676 13.0908 10.9582C12.7003 11.3484 12.0672 11.3486 11.6768 10.9582L7.90624 7.18669L4.13476 10.9582C3.74434 11.3486 3.11124 11.3484 2.7207 10.9582C2.33018 10.5677 2.33018 9.93464 2.7207 9.54411L7.19824 5.06559Z" fill="var(--fill-0,#6B7075)"/>
+          </svg>
+        </div>
+      </div>
+      <div class="nav-children" data-children="commerce">
+        <div class="nav-item" data-item="流量主"><span class="item-label">流量主</span></div>
+        <div class="nav-item" data-item="虚拟支付"><span class="item-label">虚拟支付</span></div>
+      </div>
+
+      <div class="nav-group" data-group="promotion">
+        <div class="nav-group-inner">
+          <div class="nav-icon">
+            <svg viewBox="0 0 19.9423 14.5" fill="none" preserveAspectRatio="xMidYMid meet">
+              <path d="M9.97122 9.33918C11.1287 9.33918 12.067 8.40378 12.067 7.24997C12.067 6.09617 11.1287 5.16082 9.97122 5.16082C8.81382 5.16082 7.87552 6.09617 7.87552 7.24997C7.87552 8.40378 8.81382 9.33918 9.97122 9.33918Z" stroke="var(--stroke-0)" stroke-width="1.5"/>
+              <path d="M6.2827 3.0553C3.82373 5.34704 3.82373 9.06263 6.2827 11.3544M13.6597 11.3544C16.1186 9.06263 16.1186 5.34704 13.6597 3.0553" stroke="var(--stroke-0)" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M3.45082 0.75C-0.150275 4.33986 -0.150275 10.1601 3.45082 13.75M16.4915 13.75C20.0926 10.1601 20.0926 4.33986 16.4915 0.75" stroke="var(--stroke-0)" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="nav-group-label">推广</span>
+        </div>
+        <div class="nav-arrow">
+          <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M7.19824 5.06559C7.58876 4.67507 8.22275 4.67507 8.61328 5.06559L13.0908 9.54411C13.4813 9.93463 13.4813 10.5676 13.0908 10.9582C12.7003 11.3484 12.0672 11.3486 11.6768 10.9582L7.90624 7.18669L4.13476 10.9582C3.74434 11.3486 3.11124 11.3484 2.7207 10.9582C2.33018 10.5677 2.33018 9.93464 2.7207 9.54411L7.19824 5.06559Z" fill="var(--fill-0,#6B7075)"/>
+          </svg>
+        </div>
+      </div>
+      <div class="nav-children" data-children="promotion">
+        <div class="nav-item" data-item="发行人计划"><span class="item-label">发行人计划</span></div>
+        <div class="nav-item" data-item="信息流投放"><span class="item-label">信息流投放</span></div>
+        <div class="nav-item" data-item="推广资金"><span class="item-label">推广资金</span></div>
+      </div>
+
+      <div class="nav-group" data-group="develop">
+        <div class="nav-group-inner">
+          <div class="nav-icon">
+            <svg viewBox="0 0 20 20" fill="none">
+              <g transform="translate(0.832,4.583)"><path d="M5.833 0.833L0.833 6.013L5.833 10.833" stroke="var(--stroke-0)" stroke-width="1.667" stroke-linecap="round" stroke-linejoin="round"/></g>
+              <g transform="translate(12.5,4.583)"><path d="M0.833 0.833L5.833 6.013L0.833 10.833" stroke="var(--stroke-0)" stroke-width="1.667" stroke-linecap="round" stroke-linejoin="round"/></g>
+              <g transform="translate(7.917,0.833)"><path d="M3.750 0.833L0.833 17.500" stroke="var(--stroke-0)" stroke-width="1.667" stroke-linecap="round"/></g>
+            </svg>
+          </div>
+          <span class="nav-group-label">开发</span>
+        </div>
+        <div class="nav-arrow">
+          <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M7.19824 5.06559C7.58876 4.67507 8.22275 4.67507 8.61328 5.06559L13.0908 9.54411C13.4813 9.93463 13.4813 10.5676 13.0908 10.9582C12.7003 11.3484 12.0672 11.3486 11.6768 10.9582L7.90624 7.18669L4.13476 10.9582C3.74434 11.3486 3.11124 11.3484 2.7207 10.9582C2.33018 10.5677 2.33018 9.93464 2.7207 9.54411L7.19824 5.06559Z" fill="var(--fill-0,#6B7075)"/>
+          </svg>
+        </div>
+      </div>
+      <div class="nav-children" data-children="develop">
+        <div class="nav-item" data-item="开发设置"><span class="item-label">开发设置</span></div>
+      </div>
+
+      <div class="nav-group" data-group="settings">
+        <div class="nav-group-inner">
+          <div class="nav-icon">
+            <svg viewBox="0 0 18.3333 15.8333" fill="none" preserveAspectRatio="xMidYMid meet">
+              <path d="M13.3335 15L17.5 7.91667L13.3335 0.833333H5.00007L0.833333 7.91667L5.00007 15H13.3335Z" stroke="var(--stroke-0)" stroke-width="1.667" stroke-linejoin="round"/>
+              <path d="M9.16667 10C10.3173 10 11.25 9.067 11.25 7.917C11.25 6.766 10.3173 5.833 9.16667 5.833C8.01607 5.833 7.08333 6.766 7.08333 7.917C7.08333 9.067 8.01607 10 9.16667 10Z" stroke="var(--stroke-0)" stroke-width="1.667" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="nav-group-label">设置</span>
+        </div>
+        <div class="nav-arrow">
+          <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M7.19824 5.06559C7.58876 4.67507 8.22275 4.67507 8.61328 5.06559L13.0908 9.54411C13.4813 9.93463 13.4813 10.5676 13.0908 10.9582C12.7003 11.3484 12.0672 11.3486 11.6768 10.9582L7.90624 7.18669L4.13476 10.9582C3.74434 11.3486 3.11124 11.3484 2.7207 10.9582C2.33018 10.5677 2.33018 9.93464 2.7207 9.54411L7.19824 5.06559Z" fill="var(--fill-0,#6B7075)"/>
+          </svg>
+        </div>
+      </div>
+      <div class="nav-children" data-children="settings">
+        <div class="nav-item" data-item="基础设置"><span class="item-label">基础设置</span></div>
+        <div class="nav-item" data-item="团队协作"><span class="item-label">团队协作</span></div>
+      </div>
+
+    </nav>
+  </aside>
+  </div><!-- sidebar-column -->
+
+  
+  <div class="content-area" id="contentArea"></div>
+</div><!-- layout-body -->
+
+<footer class="form-footer" id="form-footer" style="display:none">
+    <div class="form-footer-actions">
+      <button type="button" class="btn-cancel" id="form-btn-cancel">取消</button>
+      <button type="button" class="btn-submit" id="form-btn-submit">提交</button>
+    </div>
+  </footer>
+
+<script>
+var MAINS = {"capability-center": "<main class=\"main\">\n      <section class=\"overview-top\">\n        <div class=\"stats-panel\">\n          <h1 class=\"stats-title\">游戏能力接入</h1>\n          <div class=\"stats-row\">\n            <div class=\"score\"><span class=\"score-main\">100</span><span class=\"score-sub\">/100</span></div>\n            <span class=\"score-split\"></span>\n            <p class=\"score-tip\">低于 <span class=\"hl\">100%</span> 同类小游戏接入率</p>\n          </div>\n        </div>\n        <div class=\"visit-panel\">\n          <span class=\"visit-art\" aria-hidden=\"true\"></span>\n          <div class=\"visit-title\">最近访问</div>\n          <div class=\"visit-row\">\n            <div class=\"visit-item\"><span class=\"visit-dot\"></span>侧边栏复访</div>\n            <div class=\"visit-item\"><span class=\"visit-dot\"></span>新游冷启计划</div>\n            <div class=\"visit-item\"><span class=\"visit-dot\"></span>游戏中心推广图</div>\n            <div class=\"visit-item\"><span class=\"visit-dot\"></span>游戏特征</div>\n          </div>\n        </div>\n      </section>\n\n      <section class=\"filter-wrap\">\n        <div class=\"line-tabs\" data-node-id=\"2326:12284\">\n          <div class=\"line-tabs-bar\" data-node-id=\"I2326:12284;1916:18948\">\n            <button class=\"line-tab active\" type=\"button\">运营能力</button>\n            <button class=\"line-tab\" type=\"button\">研发能力</button>\n            <button class=\"line-tab\" type=\"button\">其他能力</button>\n            <button class=\"switch-pill\" type=\"button\">\n              <span class=\"switch-pill-knob\" aria-hidden=\"true\">\n                <img src=\"Games-design-skill/assets/icons/icon-switch-eye.svg\" alt=\"\" width=\"12\" height=\"8\" />\n              </span>\n              只看未接入\n            </button>\n          </div>\n          <div class=\"line-tabs-spacer\" aria-hidden=\"true\" data-node-id=\"I2326:12284;1916:18956\"></div>\n        </div>\n        <div class=\"chip-tabs\">\n          <button class=\"chip active\">全部</button>\n          <button class=\"chip\">推荐接入</button>\n          <button class=\"chip\">用户获取</button>\n          <button class=\"chip\">提升留存</button>\n          <button class=\"chip\">提升收入</button>\n        </div>\n      </section>\n\n      <section class=\"recommend-module\" data-node-id=\"2323:12172\">\n        <div class=\"recommend-bg-gradient\" aria-hidden=\"true\" data-node-id=\"2323:11032\"></div>\n        <div class=\"recommend-deco\" aria-hidden=\"true\" data-node-id=\"2323:11033\">\n          <div class=\"recommend-deco-mount\">\n            <div class=\"recommend-deco-rotate\">\n              <div class=\"recommend-deco-scale\" data-node-id=\"2323:11034\">\n                <img src=\"Games-design-skill/assets/recommend-banner-deco.svg\" alt=\"\" decoding=\"async\" />\n              </div>\n            </div>\n          </div>\n        </div>\n        <div class=\"recommend-title-wrap\" data-node-id=\"2323:11041\">\n          <h2 class=\"recommend-title\" data-node-id=\"2323:11042\">推荐接入</h2>\n        </div>\n        <p class=\"recommend-sub\" data-node-id=\"2323:11043\">新游戏接入热门 ，助力收益提升</p>\n        <div class=\"recommend-content\" data-node-id=\"2323:11031\">\n          <div class=\"recommend-cards\" data-node-id=\"2323:12171\">\n          <article class=\"card is-bordered spa-nav\" data-route=\"capability-intro\" style=\"cursor:pointer\" data-node-id=\"2323:11110\"><div class=\"card-info\"><h3 class=\"card-title\">全端经营能力</h3>\n              <p class=\"card-desc\">支持小游戏与App端的游戏数据和资产互通，无缝衔接玩家游戏体验</p>\n            </div>\n            <div class=\"tag-row\">\n              <span class=\"tag avatar-tag\">\n                <span class=\"avatars\">\n                  <img src=\"Games-design-skill/assets/avatars-strip.png\" alt=\"\" width=\"58\" height=\"18\" />\n                </span>\n                留存大幅提升\n              </span>\n              <span class=\"tag\">提升收入 12%</span>\n            </div>\n          </article>\n          <article class=\"card is-bordered\" data-node-id=\"2323:11111\">\n            <div class=\"card-info\">\n              <h3 class=\"card-title\">录屏分享</h3>\n              <p class=\"card-desc\">支持玩家主动分享带游戏锚点的游戏视频，获得裂变流量</p>\n            </div>\n            <div class=\"tag-row\">\n              <span class=\"tag avatar-tag\">\n                <span class=\"avatars\">\n                  <img src=\"Games-design-skill/assets/avatars-strip.png\" alt=\"\" width=\"58\" height=\"18\" />\n                </span>\n                留存大幅提升\n              </span>\n              <span class=\"tag\">社交裂变</span>\n            </div>\n          </article>\n          <article class=\"card\" data-node-id=\"2323:11112\">\n            <div class=\"card-info\">\n              <h3 class=\"card-title\">分享设置</h3>\n              <p class=\"card-desc\">支持玩家分享游戏时自动拉起配置图文、分享口令等内容，获得社交裂变流量</p>\n            </div>\n            <div class=\"tag-row\">\n              <span class=\"tag\">提升收入 12%</span>\n            </div>\n          </article>\n          </div>\n        </div>\n      </section>\n\n      <section class=\"cards-stack\">\n        <div class=\"card-row\">\n        <article class=\"card is-bordered\">\n          <h3 class=\"card-title\">新游冷启计划</h3>\n          <p class=\"card-desc\">为新游和优质游戏配赠一定额度的免费曝光流量</p>\n          <div class=\"tag-row\">\n            <span class=\"tag avatar-tag\"><span class=\"avatars\"><img src=\"Games-design-skill/assets/avatars-strip.png\" alt=\"\" width=\"58\" height=\"18\" /></span>留存大幅提升</span>\n            <span class=\"tag\">社交裂变</span>\n          </div>\n        </article>\n        <article class=\"card\">\n          <h3 class=\"card-title\">游戏中心推广图</h3>\n          <p class=\"card-desc\">游戏进入头条信息流推荐位的展示卡片</p>\n          <div class=\"tag-row\">\n            <span class=\"tag\">提升收入 12%</span>\n          </div>\n        </article>\n        <article class=\"card\">\n          <h3 class=\"card-title\">搜索关键词</h3>\n          <p class=\"card-desc\">配置搜索相关内容，获取更多场景的搜索曝光量</p>\n          <div class=\"tag-row\">\n            <span class=\"tag\">提升收入 12%</span>\n          </div>\n        </article>\n        </div>\n        <div class=\"card-row\">\n          <article class=\"card\">\n            <h3 class=\"card-title\">搜索结果图</h3>\n            <p class=\"card-desc\">搜索场景下游戏内容形象展示，或进行活动运营</p>\n            <div class=\"tag-row\"><span class=\"tag\">提升收入 12%</span></div>\n          </article>\n          <article class=\"card\">\n            <h3 class=\"card-title\">游戏特征</h3>\n            <p class=\"card-desc\">小游戏精准触达用户的“大杀器”</p>\n            <div class=\"tag-row\"><span class=\"tag\">提升收入 12%</span></div>\n          </article>\n          <article class=\"card\">\n            <h3 class=\"card-title\">剪映视频模版</h3>\n            <p class=\"card-desc\">有效提升录屏内容分发质量</p>\n            <div class=\"tag-row\"><span class=\"tag\">提升收入 12%</span></div>\n          </article>\n        </div>\n        <div class=\"card-row\">\n          <article class=\"card\">\n            <h3 class=\"card-title\">版本推广文案</h3>\n            <p class=\"card-desc\">呈现版本热点，吸引更多玩家</p>\n            <div class=\"tag-row\"><span class=\"tag\">提升收入 12%</span></div>\n          </article>\n          <article class=\"card\">\n            <h3 class=\"card-title\">游戏站</h3>\n            <p class=\"card-desc\">提升用户留存，支持更多流量分发渠道</p>\n            <div class=\"tag-row\"><span class=\"tag\">提升留存</span></div>\n          </article>\n          <article class=\"card\">\n            <h3 class=\"card-title\">游戏加载图</h3>\n            <p class=\"card-desc\">提升用户留存，支持更多流量分发渠道</p>\n            <div class=\"tag-row\"><span class=\"tag\">提升收入 12%</span></div>\n          </article>\n        </div>\n        <div class=\"card-row\">\n          <article class=\"card\">\n            <h3 class=\"card-title\">订阅消息</h3>\n            <p class=\"card-desc\">用于解决玩家体验小游戏后的后续服务问题</p>\n            <div class=\"tag-row\"><span class=\"tag\">提升收入 12%</span></div>\n          </article>\n          <article class=\"card\">\n            <h3 class=\"card-title\">游戏排行榜</h3>\n            <p class=\"card-desc\">支持小游戏获取相关数据进行游戏内的玩家成绩等排行榜设置</p>\n            <div class=\"tag-row\"><span class=\"tag\">提升收入 12%</span></div>\n          </article>\n          <article class=\"card is-bordered\">\n            <h3 class=\"card-title\">推荐流直出游戏能力</h3>\n            <p class=\"card-desc\">用户可在抖音推荐页刷到加载好的游戏本体,并通过游戏内的关键进程信息,对用进行召回触达</p>\n            <div class=\"tag-row\"><span class=\"tag avatar-tag\"><span class=\"avatars\"><img src=\"Games-design-skill/assets/avatars-strip.png\" alt=\"\" width=\"58\" height=\"18\" /></span>留存大幅提升</span><span class=\"tag\">社交裂变</span></div>\n          </article>\n        </div>\n        <div class=\"card-row\">\n          <article class=\"card\">\n            <h3 class=\"card-title\">粉丝群能力</h3>\n            <p class=\"card-desc\">用于解决玩家体验小游戏后的后续服务问题</p>\n            <div class=\"tag-row\"><span class=\"tag\">提升收入 12%</span></div>\n          </article>\n          <article class=\"card\">\n            <h3 class=\"card-title\">推荐页游戏卡</h3>\n            <p class=\"card-desc\">在端内高价值场景展示游戏卡提升核心用户体验与留存</p>\n            <div class=\"tag-row\"><span class=\"tag\">提升留存</span></div>\n          </article>\n          <article class=\"card\">\n            <h3 class=\"card-title\">互推资源位</h3>\n            <p class=\"card-desc\">有效利用广告资源位提高收入</p>\n            <div class=\"tag-row\"><span class=\"tag\">提升收入 12%</span></div>\n          </article>\n        </div>\n        <div class=\"card-row\">\n        <article class=\"card is-bordered spa-nav\" data-route=\"capability-intro\" style=\"cursor:pointer\">\n          <h3 class=\"card-title\">全端经营能力</h3>\n          <p class=\"card-desc\">支持小游戏与App端的游戏数据和资产互通，无缝衔接玩家游戏体验，提升留存与收入。</p>\n          <div class=\"tag-row\"><span class=\"tag\">提升留存</span><span class=\"tag\">提升收入</span></div>\n        </article>\n        </div>\n</section>\n    </main>", "capability-intro": "<main class=\"main\">\n        <nav class=\"breadcrumb\" aria-label=\"面包屑\"><a href=\"#\" data-route=\"capability-center\">能力中心</a><span class=\"sep\">/</span><span class=\"current\">全端经营能力</span></nav>\n\n        <section class=\"card intro\">\n          <h1 class=\"page-title\">全端经营能力</h1>\n          <p class=\"desc\">\n            支持小游戏与App端的游戏数据和资产互通，无缝衔接玩家游戏体验，提升留存与收入。\n          </p>\n          <div class=\"meta-row single-only\" id=\"intro-meta\">\n            <div class=\"meta-item\">\n              <img class=\"meta-icon\" src=\"Games-design-skill/assets/icons/icon-mobile-app.svg\" width=\"16\" height=\"16\" alt=\"\" aria-hidden=\"true\">\n              <span>适用 App :</span>\n              <span>抖音</span>\n            </div>\n            <a class=\"meta-link\" href=\"#\">\n              <img class=\"meta-icon\" src=\"Games-design-skill/assets/icons/icon-brief-stroked.svg\" width=\"16\" height=\"16\" alt=\"\" aria-hidden=\"true\">\n              能力接入指引\n            </a>\n          </div>\n        </section>\n\n        <div class=\"tabs-line collection-only\" id=\"tabs-sub\" role=\"tablist\" aria-label=\"子能力\"></div>\n\n        <div class=\"tabs-line single-only\" id=\"tabs-function-line\" role=\"tablist\" aria-label=\"功能\"><button type=\"button\" class=\"tab active\" data-line=\"0\">能力介绍</button><button type=\"button\" class=\"tab\" data-line=\"1\">接入管理</button></div>\n        <div class=\"tabs-btn collection-only\" id=\"tabs-function-btn\" role=\"tablist\" aria-label=\"功能\"></div>\n\n        <section class=\"card info tab-panel active\" data-panel=\"0\">\n          <div class=\"sub-header collection-only\" id=\"collection-sub-header\">\n            <div class=\"sub-header-left\">\n              <h2 class=\"section-title\" id=\"sub-capability-title\">子能力标题</h2>\n              <p class=\"desc\" id=\"sub-capability-desc\">\n                标题能力描述内容显示标题能力描述内容显示标题能力描述内容显示标题能力描述内容显示标题能力描述内容显示标题能力。\n              </p>\n              <div class=\"meta-row\" id=\"info-meta\">\n                <div class=\"meta-item\">\n                  <img class=\"meta-icon\" src=\"Games-design-skill/assets/icons/icon-mobile-app.svg\" width=\"16\" height=\"16\" alt=\"\" aria-hidden=\"true\">\n                  <span>适用 App :</span>\n                  <span>抖音</span>\n                </div>\n                <a class=\"meta-link\" href=\"#\">\n                  <img class=\"meta-icon\" src=\"Games-design-skill/assets/icons/icon-brief-stroked.svg\" width=\"16\" height=\"16\" alt=\"\" aria-hidden=\"true\">\n                  能力接入指引\n                </a>\n              </div>\n            </div>\n            <button type=\"button\" class=\"btn-primary\" id=\"collection-cta\">开始接入</button>\n          </div>\n          <div class=\"divider collection-only\" id=\"collection-divider\"></div>\n\n          <div class=\"info-sections\" id=\"info-sections\">\n          <div class=\"value-block info-section\" data-section=\"capabilityValue\" id=\"section-capability-value\">\n            <div class=\"sub-header single-only\" id=\"single-value-header\">\n              <div class=\"sub-header-left\">\n                <h2 class=\"section-title\" id=\"capability-value-title\">能力价值</h2>\n                <p class=\"desc\" id=\"capability-value-intro\">\n                  实现 App 接入互通，实现更好的性能与用户体验，提升用户 LTV。</p>\n              </div>\n              <button type=\"button\" class=\"btn-primary\" id=\"capability-value-cta\">开始接入</button>\n            </div>\n            <div class=\"collection-only\" id=\"collection-value-header\">\n              <h2 class=\"section-title\" id=\"capability-value-title-collection\">能力价值</h2>\n              <p class=\"desc\" id=\"capability-value-intro-collection\">\n                这是描述内容这是描述内容这是描述内容这是描述内容这是描述内容这是描述内容这是描述内容这是描述内容这是描述内容这是描述内容这是描述内容这是描述内容这是描述内容这是描述内容这是描述内容。\n              </p>\n            </div>\n            <div class=\"metrics\" id=\"metrics-grid\" data-count=\"2\" aria-live=\"polite\"></div>\n          </div>\n\n          <div class=\"block info-section is-hidden\" data-section=\"textDescription\" id=\"section-text-description\">\n            <h2 class=\"section-title\" id=\"text-description-title\">文字描述</h2>\n            <ul class=\"bullet-list\" id=\"text-description-list\"></ul>\n          </div>\n\n          <div class=\"block info-section\" data-section=\"applicationExamples\" id=\"section-application-examples\">\n            <h2 class=\"section-title\" id=\"application-examples-title\">应用示例</h2>\n            <div class=\"examples\" id=\"examples-grid\" data-count=\"3\" aria-live=\"polite\"><article class=\"ex-col\"><div class=\"ex-col__text\"><h4>下载路径</h4><p class=\"ex-desc\">接入完成后，玩家在小游戏内点击入口，弹出下载路径</p></div><div class=\"ex-media\"><img src=\"Games-design-skill/assets/examples/example-download-path.png\" alt=\"下载路径\" /></div></article><article class=\"ex-col\"><div class=\"ex-col__text\"><h4>下载页面</h4><p class=\"ex-desc\">点击开始下载后，玩家进入到 App 的下载页面</p></div><div class=\"ex-media\"><img src=\"Games-design-skill/assets/examples/example-download-page.png\" alt=\"下载页面\" /></div></article><article class=\"ex-col\"><div class=\"ex-col__text\"><h4>玩家游玩</h4><p class=\"ex-desc\">完成下载后，抖音登录支持小游戏与 App 数据互通</p></div><div class=\"ex-media\"><img src=\"Games-design-skill/assets/examples/example-douyin-login.png\" alt=\"玩家游玩\" /></div></article></div>\n            <div class=\"pagination is-hidden\" id=\"examples-pagination\" aria-label=\"应用示例分页\">\n              <button type=\"button\" id=\"examples-prev\" aria-label=\"上一页\">\n                <svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\"><path d=\"M12 6l-4 4 4 4\" stroke=\"#1c1f23\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>\n              </button>\n              <span class=\"page-text\" id=\"examples-page-text\">1 / 1</span>\n              <button type=\"button\" id=\"examples-next\" aria-label=\"下一页\">\n                <svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\"><path d=\"M8 6l4 4-4 4\" stroke=\"#1c1f23\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>\n              </button>\n            </div>\n          </div>\n          </div><!-- info-sections -->\n        </section>\n\n        \n        <section class=\"card info tab-panel\" data-panel=\"onboard\" hidden>\n          <div id=\"onboard-root\"></div>\n        </section>\n\n        <section class=\"card info tab-panel\" data-panel=\"placeholder\" hidden>\n          <p class=\"desc\" style=\"padding: 48px 0; text-align: center;\">其他 Tab 内容可按业务配置</p>\n        </section>\n      </main>", "gift-list": "<main class=\"main\">\n\n        <nav class=\"breadcrumb\" aria-label=\"面包屑\"><a href=\"#\" data-route=\"capability-center\">能力中心</a><span class=\"sep\">/</span><span class=\"current\">道具&礼包营销</span></nav>\n\n        <section class=\"card intro\">\n          <h1 class=\"page-title\" id=\"list-page-title\">道具&礼包营销</h1>\n          <p class=\"desc\" id=\"list-page-desc\">\n            开平提供组件化的道具礼包营销能力，厂商可根据不同经营目标，选择经营场景配置道具和礼包列表，促进游戏转化提升用户留存。\n          </p>\n          <div class=\"meta-row\" id=\"list-intro-meta\">\n            <div class=\"meta-item\">\n              <img class=\"meta-icon\" src=\"Games-design-skill/assets/icons/icon-mobile-app.svg\" width=\"16\" height=\"16\" alt=\"\" aria-hidden=\"true\">\n              <span>适用 App :</span>\n              <span>抖音</span>\n            </div>\n            <a class=\"meta-link\" href=\"#\">\n              <img class=\"meta-icon\" src=\"Games-design-skill/assets/icons/icon-brief-stroked.svg\" width=\"16\" height=\"16\" alt=\"\" aria-hidden=\"true\">\n              能力接入指引\n            </a>\n          </div>\n        </section>\n\n        <div class=\"page-title-block\">\n          <h1 class=\"page-title\" id=\"list-function-title\">功能标题</h1>\n        </div>\n\n        <div class=\"tabs-block\">\n          <div class=\"tabs-line\" role=\"tablist\" aria-label=\"能力切换\" id=\"line-tabs\"></div>\n          <div class=\"tabs-spacer\" aria-hidden=\"true\"></div>\n        </div>\n\n        <div class=\"tabs-btn\" role=\"tablist\" aria-label=\"功能\" id=\"button-tabs\"></div>\n\n        <section class=\"card filter-panel\" aria-label=\"筛选条件\" id=\"filter-panel-card\">\n          <div class=\"filter-grid\">\n            <div class=\"filter-time-group\">\n              <label>时间</label>\n              <div class=\"radio-group\" role=\"radiogroup\" aria-label=\"时间\">\n                <input type=\"radio\" name=\"time-range\" id=\"time-1d\" value=\"1\" checked />\n                <label for=\"time-1d\">昨日</label>\n                <input type=\"radio\" name=\"time-range\" id=\"time-7d\" value=\"7\" />\n                <label for=\"time-7d\">近7天</label>\n                <input type=\"radio\" name=\"time-range\" id=\"time-30d\" value=\"30\" />\n                <label for=\"time-30d\">近30天</label>\n              </div>\n              <div class=\"filter-time-range\">\n                <div class=\"field-date-range\" role=\"group\" aria-label=\"时间范围\">\n                  <span class=\"placeholder\">开始日期</span>\n                  <span class=\"sep\">~</span>\n                  <span class=\"placeholder\">结束日期</span>\n                  <svg class=\"cal-icon\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\">\n                    <rect x=\"2\" y=\"3\" width=\"12\" height=\"11\" rx=\"1\" stroke=\"rgba(28,31,35,0.45)\" stroke-width=\"1.2\"/>\n                    <path d=\"M2 6h12M5 1v2M11 1v2\" stroke=\"rgba(28,31,35,0.45)\" stroke-width=\"1.2\" stroke-linecap=\"round\"/>\n                  </svg>\n                </div>\n              </div>\n            </div>\n            <div class=\"filter-row\"><label for=\"filter-s1\">筛选标题</label><select id=\"filter-s1\" class=\"field-select\"><option value=\"\">请选择</option></select></div>\n            <div class=\"filter-row\"><label for=\"filter-s2\">筛选标题</label><select id=\"filter-s2\" class=\"field-select\"><option value=\"\">请选择</option></select></div>\n            <div class=\"filter-row\"><label for=\"filter-s3\">筛选标题</label><select id=\"filter-s3\" class=\"field-select\"><option value=\"\">请选择</option></select></div>\n            <div class=\"filter-row\"><label for=\"filter-s4\">筛选标题</label><select id=\"filter-s4\" class=\"field-select\"><option value=\"\">请选择</option></select></div>\n            <div class=\"filter-actions\">\n              <button type=\"button\" class=\"btn-query\">查询</button>\n              <button type=\"button\" class=\"btn-reset\">重置</button>\n            </div>\n          </div>\n        </section>\n\n        <section class=\"card list-panel show-single\" id=\"list-panel-card\">\n          <div class=\"list-toolbar is-compact\">\n            <div class=\"list-toolbar-left\">\n              <input type=\"search\" class=\"field-input\" placeholder=\"搜索名称/ID\" aria-label=\"搜索名称/ID\" />\n              <div class=\"filter-row\">\n                <label>礼包场景</label>\n                <div class=\"semi-select-static\" data-select-id=\"filter-select-inline\" style=\"width:216px\" role=\"combobox\" aria-haspopup=\"listbox\" aria-expanded=\"false\"><div class=\"semi-select-selection\" tabindex=\"0\"><span class=\"semi-select-selection-text semi-select-selection-placeholder\">请选择</span><span class=\"semi-select-arrow\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 6l4 4 4-4\" stroke=\"#2E3238\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span></div><div class=\"semi-select-dropdown\" role=\"listbox\" hidden><div class=\"semi-select-option\" role=\"option\" data-value=\"全端经营礼包\">全端经营礼包</div><div class=\"semi-select-option\" role=\"option\" data-value=\"直播礼包\">直播礼包</div><div class=\"semi-select-option\" role=\"option\" data-value=\"付费礼包\">付费礼包</div><div class=\"semi-select-option\" role=\"option\" data-value=\"游戏站礼包\">游戏站礼包</div><div class=\"semi-select-option\" role=\"option\" data-value=\"平台托管礼包\">平台托管礼包</div></div><input type=\"hidden\" id=\"filter-select-inline\" value=\"\" /></div>\n              </div>\n              <div class=\"filter-row\"><label>审核状态</label><div class=\"semi-select-static\" data-select-id=\"filter-select-status-inline\" style=\"width:216px\" role=\"combobox\" aria-haspopup=\"listbox\" aria-expanded=\"false\"><div class=\"semi-select-selection\" tabindex=\"0\"><span class=\"semi-select-selection-text semi-select-selection-placeholder\">请选择</span><span class=\"semi-select-arrow\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 6l4 4 4-4\" stroke=\"#2E3238\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span></div><div class=\"semi-select-dropdown\" role=\"listbox\" hidden><div class=\"semi-select-option\" role=\"option\" data-value=\"审核中\">审核中</div><div class=\"semi-select-option\" role=\"option\" data-value=\"生效中\">生效中</div><div class=\"semi-select-option\" role=\"option\" data-value=\"已下架\">已下架</div></div><input type=\"hidden\" id=\"filter-select-status-inline\" value=\"\" /></div></div>\n            </div>\n            <button type=\"button\" class=\"btn-primary\" id=\"btn-create\" data-spa-action=\"gift-create\">新建礼包</button>\n          </div>\n          <div class=\"table-wrap\">\n            <table class=\"data-table\" aria-label=\"能力列表\">\n              <colgroup>\n                <col class=\"col-title\" /><col class=\"col-text\" /><col class=\"col-status\" />\n                <col class=\"col-tag\" /><col class=\"col-date\" /><col class=\"col-action\" />\n              </colgroup>\n              <thead>\n                <tr>\n                  <th scope=\"col\">礼包名称</th><th scope=\"col\">礼包场景</th><th scope=\"col\">审核状态</th><th scope=\"col\">余量/总库存</th><th scope=\"col\">有效期</th><th scope=\"col\">操作</th>\n                </tr>\n              </thead>\n              <tbody id=\"table-body-single\"></tbody>\n            </table>\n          </div>\n          <div class=\"table-footer\">\n            <p class=\"summary\">显示第 1 条-第 10 条，共 46 条</p>\n            <nav class=\"table-pagination\" aria-label=\"表格分页\">\n              <button type=\"button\" class=\"page-btn nav\" disabled aria-label=\"上一页\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\"><path d=\"M12 6l-4 4 4 4\" stroke=\"#262d34\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>\n              <button type=\"button\" class=\"page-btn active\" aria-current=\"page\">1</button>\n              <button type=\"button\" class=\"page-btn\">2</button>\n              <button type=\"button\" class=\"page-btn nav\" aria-label=\"下一页\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\"><path d=\"M8 6l4 4-4 4\" stroke=\"#262d34\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>\n            </nav>\n          </div>\n        </section>\n\n        <section class=\"card info-panel show-collection\" id=\"info-panel-card\">\n          <div class=\"list-toolbar show-collection is-compact\" id=\"info-toolbar\">\n            <div class=\"list-toolbar-left\">\n              <input type=\"search\" class=\"field-input\" placeholder=\"搜索名称/ID\" aria-label=\"搜索名称/ID\" />\n              <div class=\"filter-row\">\n                <label>礼包场景</label>\n                <div class=\"semi-select-static\" data-select-id=\"filter-select-info\" style=\"width:216px\" role=\"combobox\" aria-haspopup=\"listbox\" aria-expanded=\"false\"><div class=\"semi-select-selection\" tabindex=\"0\"><span class=\"semi-select-selection-text semi-select-selection-placeholder\">请选择</span><span class=\"semi-select-arrow\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 6l4 4 4-4\" stroke=\"#2E3238\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span></div><div class=\"semi-select-dropdown\" role=\"listbox\" hidden><div class=\"semi-select-option\" role=\"option\" data-value=\"全端经营礼包\">全端经营礼包</div><div class=\"semi-select-option\" role=\"option\" data-value=\"直播礼包\">直播礼包</div><div class=\"semi-select-option\" role=\"option\" data-value=\"付费礼包\">付费礼包</div><div class=\"semi-select-option\" role=\"option\" data-value=\"游戏站礼包\">游戏站礼包</div><div class=\"semi-select-option\" role=\"option\" data-value=\"平台托管礼包\">平台托管礼包</div></div><input type=\"hidden\" id=\"filter-select-info\" value=\"\" /></div>\n              </div>\n              <div class=\"filter-row\"><label>审核状态</label><div class=\"semi-select-static\" data-select-id=\"filter-select-status-info\" style=\"width:216px\" role=\"combobox\" aria-haspopup=\"listbox\" aria-expanded=\"false\"><div class=\"semi-select-selection\" tabindex=\"0\"><span class=\"semi-select-selection-text semi-select-selection-placeholder\">请选择</span><span class=\"semi-select-arrow\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 6l4 4 4-4\" stroke=\"#2E3238\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span></div><div class=\"semi-select-dropdown\" role=\"listbox\" hidden><div class=\"semi-select-option\" role=\"option\" data-value=\"审核中\">审核中</div><div class=\"semi-select-option\" role=\"option\" data-value=\"生效中\">生效中</div><div class=\"semi-select-option\" role=\"option\" data-value=\"已下架\">已下架</div></div><input type=\"hidden\" id=\"filter-select-status-info\" value=\"\" /></div></div>\n            </div>\n            <button type=\"button\" class=\"btn-primary\" data-spa-action=\"gift-create\">新建礼包</button>\n          </div>\n          <h2 class=\"card-title show-filter-outside\" id=\"list-card-title\">功能列表</h2>\n          <div class=\"table-wrap\">\n            <table class=\"data-table\" aria-label=\"能力列表\">\n              <colgroup>\n                <col class=\"col-title\" /><col class=\"col-text\" /><col class=\"col-status\" />\n                <col class=\"col-tag\" /><col class=\"col-date\" /><col class=\"col-action\" />\n              </colgroup>\n              <thead>\n                <tr>\n                  <th scope=\"col\">礼包名称</th><th scope=\"col\">礼包场景</th><th scope=\"col\">审核状态</th><th scope=\"col\">余量/总库存</th><th scope=\"col\">有效期</th><th scope=\"col\">操作</th>\n                </tr>\n              </thead>\n              <tbody id=\"table-body\"></tbody>\n            </table>\n          </div>\n          <div class=\"table-footer\">\n            <p class=\"summary\">显示第 1 条-第 10 条，共 46 条</p>\n            <nav class=\"table-pagination\" aria-label=\"表格分页\">\n              <button type=\"button\" class=\"page-btn nav\" disabled aria-label=\"上一页\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\"><path d=\"M12 6l-4 4 4 4\" stroke=\"#262d34\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>\n              <button type=\"button\" class=\"page-btn active\" aria-current=\"page\">1</button>\n              <button type=\"button\" class=\"page-btn\">2</button>\n              <button type=\"button\" class=\"page-btn nav\" aria-label=\"下一页\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\"><path d=\"M8 6l4 4-4 4\" stroke=\"#262d34\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>\n            </nav>\n          </div>\n        </section>\n\n      </main>", "gift-create": "<main class=\"main\">\n        <nav class=\"breadcrumb\" aria-label=\"面包屑\"><a href=\"#\" data-route=\"capability-center\">能力中心</a><span class=\"sep\">/</span><a href=\"#\" data-route=\"gift-list\">道具&礼包营销</a><span class=\"sep\">/</span><span class=\"current\">新建礼包</span></nav>\n\n        <div class=\"form-row\">\n          <section class=\"card form-card\" aria-label=\"信息填写\">\n            <header class=\"form-header\">\n              <h1 class=\"form-title\" id=\"form-page-title\">全端经营礼包</h1>\n              <p class=\"form-desc\" id=\"form-page-desc\">支持游戏在全端场景经营，配置后在游戏内会有引导弹窗至app，提升用户长续留存。</p>\n              <div class=\"meta-row\" id=\"form-meta-row\" style=\"display:none\">\n                <div class=\"meta-item\" id=\"form-meta-access\">\n                  <span class=\"meta-icon\" aria-hidden=\"true\">\n                    <svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M6.42389 1.06526C6.83966 1.07582 7.19971 1.35678 7.31103 1.75751L9.68233 10.7523L10.5702 7.7007C10.699 7.31455 11.0603 7.05409 11.4674 7.05409H14.3043C14.8266 7.05409 15.25 7.47747 15.25 7.99974C15.25 8.52201 14.8266 8.94539 14.3043 8.94539H12.149L10.4972 14.2885C10.3657 14.6831 9.99183 14.9454 9.57607 14.9348C9.1603 14.9243 8.80025 14.6433 8.68893 14.2426L6.31763 5.24776L5.42971 8.29878C5.301 8.68493 4.93963 8.94539 4.53259 8.94539L1.69563 8.9457C1.17336 8.9457 0.74998 8.52231 0.74998 8.00004C0.74998 7.47777 1.17336 7.05439 1.69563 7.05439L3.851 7.05409L5.50275 1.71156C5.63427 1.31701 6.00813 1.05469 6.42389 1.06526Z\" fill=\"rgba(28,31,35,0.6)\"/></svg>\n                  </span>\n                  <span class=\"meta-item-text\">\n                    <span id=\"form-meta-access-label\">当前接入:</span>\n                    <span id=\"form-meta-capability-name\">能力名称</span>\n                  </span>\n                </div>\n                <a class=\"meta-link\" id=\"form-meta-guide\" href=\"#\">\n                  <span class=\"meta-icon\" aria-hidden=\"true\">\n                    <svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><path d=\"M9.05762 0.666667C9.41109 0.66678 9.75005 0.807344 10 1.05729L13.6094 4.66667C13.8593 4.91661 13.9999 5.25557 14 5.60905V14C14 14.7363 13.4032 15.3338 12.667 15.334H3.33301C2.59678 15.3338 2.00018 14.7363 2 14V2C2.00018 1.26389 2.59689 0.667175 3.33301 0.666667H9.05762ZM3.33301 14H12.667V6H9.33301C8.96508 5.99983 8.66717 5.70192 8.66699 5.33398V2H3.33301V14ZM8.66699 10.6667C8.85083 10.6669 8.99982 10.8159 9 11V11.6667C9 11.8507 8.85094 11.9995 8.66699 12H5.33301C5.14906 11.9995 5 11.8507 5 11.6667V11C5.00018 10.8162 5.14917 10.6672 5.33301 10.6667H8.66699ZM8.66699 8C8.85083 8.00018 8.99982 8.14917 9 8.33301V9C9 9.18399 8.85094 9.33284 8.66699 9.33301H5.33301C5.14906 9.33284 5 9.18399 5 9V8.33301C5.00018 8.14917 5.14917 8.00018 5.33301 8H8.66699ZM10 4.66667H11.7246L10 2.94206V4.66667Z\" fill=\"#1C5CFB\"/></svg>\n                  </span>\n                  <span id=\"form-meta-guide-text\">能力接入指引</span>\n                </a>\n              </div>\n            </header>\n            <hr class=\"form-divider\" />\n            <div class=\"form-sections\" id=\"form-sections\">\n            <section class=\"form-section\" data-section=\"default\">\n            <div class=\"form-body\" id=\"form-body\">\n              <div class=\"form-cell is-center\" data-field=\"infoName\">\n                <div class=\"form-label-col\"><span class=\"form-label\" data-role=\"label\">信息名称</span></div>\n                <div class=\"form-control-col\"><span data-role=\"value\">信息名称</span></div>\n              </div>\n              <div class=\"form-cell\" data-field=\"numberInput\">\n                <div class=\"form-label-col\"><span class=\"form-label\" data-role=\"label\">数字输入框<span class=\"req\" data-role=\"req\">*</span></span></div>\n                <div class=\"form-control-col\">\n                  <div data-role=\"number-rows\"></div>\n                  <div class=\"field-error\" data-role=\"error\">\n                    <span class=\"error-icon\" aria-hidden=\"true\">\n                      <svg viewBox=\"0 0 14 14\" width=\"14\" height=\"14\" fill=\"none\" aria-hidden=\"true\">\n                        <circle cx=\"7\" cy=\"7\" r=\"6\" fill=\"#F93920\"/>\n                        <path d=\"M7 4.2V7.4M7 9.1H7.01\" stroke=\"#fff\" stroke-width=\"1.2\" stroke-linecap=\"round\"/>\n                      </svg>\n                    </span>\n                    <span data-role=\"error-text\">错误描述文本</span>\n                  </div>\n                </div>\n              </div>\n              <div class=\"form-cell\" data-field=\"select\">\n                <div class=\"form-label-col\"><span class=\"form-label\" data-role=\"label\">选择框<span class=\"req\" data-role=\"req\">*</span></span></div>\n                <div class=\"form-control-col\">\n                  <select class=\"ctrl ctrl-select\"><option>请选择</option></select>\n                  <span class=\"field-hint\" data-role=\"hint\">选择框描述文本</span>\n                </div>\n              </div>\n              <div class=\"form-cell\" data-field=\"searchSelect\">\n                <div class=\"form-label-col\"><span class=\"form-label\" data-role=\"label\">搜索框<span class=\"req\" data-role=\"req\">*</span></span></div>\n                <div class=\"form-control-col\">\n                  <select class=\"ctrl ctrl-select has-search\"><option>请选择</option></select>\n                  <span class=\"field-hint\" data-role=\"hint\">搜索框描述文本</span>\n                </div>\n              </div>\n              <div class=\"form-cell\" data-field=\"textInput\">\n                <div class=\"form-label-col\"><span class=\"form-label\" data-role=\"label\">输入框<span class=\"req\" data-role=\"req\">*</span></span></div>\n                <div class=\"form-control-col\">\n                  <div class=\"input-with-counter\"><input class=\"ctrl ctrl-input\" type=\"text\" data-role=\"control\" placeholder=\"请输入内容\" /><span class=\"counter\" data-role=\"counter\">0/30</span></div>\n                  <span class=\"field-hint\" data-role=\"hint\">输入框描述文本</span>\n                </div>\n              </div>\n              <div class=\"form-cell\" data-field=\"textarea\">\n                <div class=\"form-label-col\"><span class=\"form-label\" data-role=\"label\">文本输入框<span class=\"req\" data-role=\"req\">*</span></span></div>\n                <div class=\"form-control-col\">\n                  <div class=\"textarea-wrap\"><textarea class=\"ctrl ctrl-textarea\" data-role=\"control\" placeholder=\"请输入内容\"></textarea><span class=\"counter\" data-role=\"counter\">0/100</span></div>\n                  <span class=\"field-hint\" data-role=\"hint\">文本输入框描述文本</span>\n                </div>\n              </div>\n              <div class=\"form-cell\" data-field=\"timePicker\">\n                <div class=\"form-label-col\"><span class=\"form-label\" data-role=\"label\">时间筛选<span class=\"req\" data-role=\"req\">*</span></span></div>\n                <div class=\"form-control-col\">\n                  <div class=\"ctrl-suffix-wrap\">\n                    <input class=\"ctrl ctrl-input\" type=\"text\" data-role=\"control\" placeholder=\"请选择时间\" />\n                    <span class=\"ctrl-suffix-icon\" aria-hidden=\"true\"></span>\n                  </div>\n                  <span class=\"field-hint\" data-role=\"hint\">时间筛选描述文本</span>\n                </div>\n              </div>\n              <div class=\"form-cell\" data-field=\"datePicker\">\n                <div class=\"form-label-col\"><span class=\"form-label\" data-role=\"label\">日期筛选<span class=\"req\" data-role=\"req\">*</span></span></div>\n                <div class=\"form-control-col\">\n                  <div class=\"ctrl-suffix-wrap\">\n                    <input class=\"ctrl ctrl-input\" type=\"text\" data-role=\"control\" placeholder=\"请选择日期\" />\n                    <span class=\"ctrl-suffix-icon\" aria-hidden=\"true\"></span>\n                  </div>\n                  <span class=\"field-hint\" data-role=\"hint\">日期筛选描述文本</span>\n                </div>\n              </div>\n              <div class=\"form-cell\" data-field=\"dateRange\">\n                <div class=\"form-label-col\"><span class=\"form-label\" data-role=\"label\">日期范围筛选<span class=\"req\" data-role=\"req\">*</span></span></div>\n                <div class=\"form-control-col\">\n                  <div class=\"date-range\" data-role=\"date-range\">\n                    <span data-role=\"start\">开始日期</span>\n                    <span class=\"sep\">~</span>\n                    <span data-role=\"end\">结束日期</span>\n                    <span class=\"date-range-suffix\" aria-hidden=\"true\"></span>\n                  </div>\n                  <span class=\"field-hint\" data-role=\"hint\">日期筛选描述文本</span>\n                </div>\n              </div>\n              <div class=\"form-cell\" data-field=\"uploadSquare\">\n                <div class=\"form-label-col\"><span class=\"form-label\" data-role=\"label\">示例图片<span class=\"req\" data-role=\"req\">*</span></span></div>\n                <div class=\"form-control-col\">\n                  <div class=\"upload-card size-1x1\" data-role=\"upload\" aria-hidden=\"true\">\n                    <svg viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M8 3.33333V12.6667M3.33333 8H12.6667\" stroke=\"rgba(28,31,35,0.6)\" stroke-width=\"1.33333\" stroke-linecap=\"round\"/></svg>\n                  </div>\n                  <span class=\"field-hint\" data-role=\"hint\">示例图片描述文本，比例：1:1</span>\n                </div>\n              </div>\n              <div class=\"form-cell\" data-field=\"uploadWide\">\n                <div class=\"form-label-col\"><span class=\"form-label\" data-role=\"label\">示例图片<span class=\"req\" data-role=\"req\">*</span></span></div>\n                <div class=\"form-control-col\">\n                  <div class=\"upload-card size-16x9\" data-role=\"upload\" aria-hidden=\"true\">\n                    <svg viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M8 3.33333V12.6667M3.33333 8H12.6667\" stroke=\"rgba(28,31,35,0.6)\" stroke-width=\"1.33333\" stroke-linecap=\"round\"/></svg>\n                  </div>\n                  <span class=\"field-hint\" data-role=\"hint\">示例图片描述文本，比例：16:9</span>\n                </div>\n              </div>\n              <div class=\"form-cell\" data-field=\"addButton\">\n                <div class=\"form-label-col\"><span class=\"form-label\" data-role=\"label\">添加按钮<span class=\"req\" data-role=\"req\">*</span></span></div>\n                <div class=\"form-control-col\">\n                  <button type=\"button\" class=\"btn-light\">\n                    <svg class=\"btn-light-icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\">\n                      <path d=\"M8 3.333v9.334M3.333 8h9.334\" stroke=\"currentColor\" stroke-width=\"1.33\" stroke-linecap=\"round\"/>\n                    </svg>\n                    <span data-role=\"btn-text\">添加内容</span>\n                  </button>\n                  <span class=\"field-hint\" data-role=\"hint\">添加描述文本</span>\n                </div>\n              </div>\n              <div class=\"form-cell\" data-field=\"radio\">\n                <div class=\"form-label-col\"><span class=\"form-label\" data-role=\"label\">单选框<span class=\"req\" data-role=\"req\">*</span></span></div>\n                <div class=\"form-control-col\">\n                  <div class=\"choice-group\" data-role=\"options\" role=\"radiogroup\"></div>\n                  <span class=\"field-hint\" data-role=\"hint\">选项描述文本</span>\n                </div>\n              </div>\n              <div class=\"form-cell\" data-field=\"checkbox\">\n                <div class=\"form-label-col\"><span class=\"form-label\" data-role=\"label\">复选框<span class=\"req\" data-role=\"req\">*</span></span></div>\n                <div class=\"form-control-col\">\n                  <div class=\"choice-group\" data-role=\"options\"></div>\n                  <span class=\"field-hint\" data-role=\"hint\">选项描述文本</span>\n                </div>\n              </div>\n            </div>\n            </section>\n            </div>\n          </section>\n\n          <aside class=\"card preview-card\" id=\"form-preview\" aria-label=\"预览\">\n            <div class=\"preview-head\">\n              <h2 class=\"preview-title\" id=\"form-preview-title\">预览图</h2>\n              <div class=\"segmented\" id=\"form-preview-tabs\" role=\"tablist\"></div>\n            </div>\n            <div class=\"preview-canvas\" aria-hidden=\"true\"></div>\n            <p class=\"preview-caption\" id=\"form-preview-caption\">预览图片标题&amp;介绍</p>\n          </aside>\n        </div>\n      </main>"};
+var CSS_MAP = {"capability-center": "Games-design-skill/assets/capability-center.css", "capability-intro": "Games-design-skill/assets/capability-intro.css", "gift-list": "Games-design-skill/assets/info-query.css", "gift-create": "Games-design-skill/assets/info-input.css"};
+var CSS_EXTRA_MAP = {};
+var LAZY_CSS_EXTRA_MAP = {"capability-intro": "Games-design-skill/assets/info-input.css"};
+var INIT_MAP = {"capability-intro": "init_capability_intro", "gift-list": "init_gift_list", "gift-create": "init_gift_create"};
+var COLLECTION_ROUTE = "gift-list";
+</script>
+
+<script>
+(function () {
+  var FOOTER_ROUTE = "gift-create";
+  window.__spaCurrentRoute = null;
+  window.__spaCssCache = {};
+
+  function markCachedIfLoaded(link, href) {
+    if (window.__spaCssCache[href]) return true;
+    try {
+      if (link.sheet && link.sheet.cssRules && link.sheet.cssRules.length) {
+        window.__spaCssCache[href] = true;
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  function preloadStylesheet(href) {
+    if (!href || window.__spaCssCache[href]) return;
+    if (document.querySelector('link[data-spa-css="' + href + '"]')) return;
+    var link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = href;
+    link.disabled = true;
+    link.setAttribute("data-spa-css", href);
+    link.onload = link.onerror = function () { window.__spaCssCache[href] = true; };
+    document.head.appendChild(link);
+  }
+
+  function preloadRouteStyles(route) {
+    if (route && CSS_MAP[route]) preloadStylesheet(CSS_MAP[route]);
+    if (route && CSS_EXTRA_MAP[route]) preloadStylesheet(CSS_EXTRA_MAP[route]);
+    if (route && LAZY_CSS_EXTRA_MAP[route]) preloadStylesheet(LAZY_CSS_EXTRA_MAP[route]);
+  }
+
+  function preloadAllCSS() {
+    var seen = {};
+    [].concat(
+      Object.values(CSS_MAP),
+      Object.values(CSS_EXTRA_MAP),
+      Object.values(LAZY_CSS_EXTRA_MAP)
+    ).forEach(function (href) {
+      if (href && !seen[href]) { seen[href] = true; preloadStylesheet(href); }
+    });
+  }
+
+  function getStyleLink(href) {
+    if (!href) return null;
+    var link = document.querySelector('link[data-spa-css="' + href + '"]');
+    if (link) return link;
+    link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = href;
+    link.disabled = true;
+    link.setAttribute("data-spa-css", href);
+    document.head.appendChild(link);
+    return link;
+  }
+
+  function disableInlineBusinessCss() {
+    var mainLink = document.getElementById("business-css");
+    var extraLink = document.getElementById("business-css-extra");
+    if (mainLink) mainLink.disabled = true;
+    if (extraLink) { extraLink.disabled = true; extraLink.href = ""; }
+  }
+
+  function setAllRouteStylesDisabled() {
+    disableInlineBusinessCss();
+    document.querySelectorAll("link[data-spa-css]").forEach(function (link) {
+      link.disabled = true;
+    });
+  }
+
+  function disableNonTargetStyles(targets) {
+    disableInlineBusinessCss();
+    document.querySelectorAll("link[data-spa-css]").forEach(function (link) {
+      var href = link.getAttribute("data-spa-css");
+      if (targets.indexOf(href) === -1) link.disabled = true;
+    });
+  }
+
+  function enableStyleLink(href, done) {
+    if (!href) { done(); return; }
+    var link = getStyleLink(href);
+    if (!link) { done(); return; }
+    if (markCachedIfLoaded(link, href)) {
+      link.disabled = false;
+      done();
+      return;
+    }
+    var finished = false;
+    function finish() {
+      if (finished) return;
+      finished = true;
+      link.onload = link.onerror = null;
+      window.__spaCssCache[href] = true;
+      link.disabled = false;
+      done();
+    }
+    link.onload = link.onerror = finish;
+    link.disabled = false;
+  }
+
+  function getRouteStyleHrefs(route, includeLazy) {
+    return [CSS_MAP[route]]
+      .concat(CSS_EXTRA_MAP[route] ? [CSS_EXTRA_MAP[route]] : [])
+      .concat(includeLazy && LAZY_CSS_EXTRA_MAP[route] ? [LAZY_CSS_EXTRA_MAP[route]] : [])
+      .filter(Boolean);
+  }
+
+  function isRouteStylesCached(route) {
+    return getRouteStyleHrefs(route, false).every(function (href) {
+      return !!window.__spaCssCache[href];
+    });
+  }
+
+  function prepareRouteStyles(route, done) {
+    var targets = getRouteStyleHrefs(route, false);
+    if (!targets.length) { setAllRouteStylesDisabled(); done(); return; }
+    var pending = targets.length;
+    function check() {
+      if (--pending > 0) return;
+      disableNonTargetStyles(targets);
+      done();
+    }
+    targets.forEach(function (href) {
+      enableStyleLink(href, check);
+    });
+  }
+
+  window.ensureLazyRouteStyles = function (route, done) {
+    var href = LAZY_CSS_EXTRA_MAP[route];
+    if (!href) { if (done) done(); return; }
+    enableStyleLink(href, done || function () {});
+  };
+
+  function warmRoute(route) {
+    preloadRouteStyles(route);
+    getRouteStyleHrefs(route, true).forEach(function (href) {
+      var link = document.querySelector('link[data-spa-css="' + href + '"]');
+      if (link) markCachedIfLoaded(link, href);
+    });
+  }
+
+  function applyRouteShell(route) {
+    var area = document.getElementById("contentArea");
+    if (!area) return;
+    area.classList.toggle("has-form-footer", route === FOOTER_ROUTE);
+    document.body.setAttribute("data-variant", route === COLLECTION_ROUTE ? "collection" : "single");
+    if (route !== "capability-intro") {
+      document.body.classList.remove("variant-single", "variant-collection");
+    }
+    var footer = document.getElementById("form-footer");
+    if (footer) footer.style.display = route === FOOTER_ROUTE ? "flex" : "none";
+  }
+
+  function revealRoute(area, route) {
+    void area.offsetHeight;
+    function show() {
+      area.classList.remove("is-route-pending");
+      document.body.classList.remove("is-route-switching");
+    }
+    if (isRouteStylesCached(route)) {
+      requestAnimationFrame(show);
+      return;
+    }
+    requestAnimationFrame(function () {
+      requestAnimationFrame(show);
+    });
+  }
+
+  function mountRoute(route) {
+    var area = document.getElementById("contentArea");
+    if (!area) return;
+    area.innerHTML = MAINS[route];
+    window.scrollTo(0, 0);
+    var initName = INIT_MAP[route];
+    if (initName && typeof window[initName] === "function") window[initName]();
+    if (window.initSemiWidgets) window.initSemiWidgets(area);
+    window.__spaCurrentRoute = route;
+    revealRoute(area, route);
+  }
+
+  window.spaNavigate = function (route) {
+    if (!MAINS[route] || route === window.__spaCurrentRoute) return;
+    var area = document.getElementById("contentArea");
+    if (!area) return;
+    document.body.classList.add("is-route-switching");
+    area.classList.add("is-route-pending");
+    prepareRouteStyles(route, function () {
+      applyRouteShell(route);
+      mountRoute(route);
+    });
+  };
+
+  document.addEventListener("pointerenter", function (e) {
+    var nav = e.target.closest("[data-route],[data-spa-action]");
+    if (!nav) return;
+    preloadRouteStyles(nav.dataset.route || nav.dataset.spaAction);
+  }, true);
+
+  document.addEventListener("click", function (e) {
+    var action = e.target.closest("[data-spa-action]");
+    if (action && action.dataset.spaAction) {
+      e.preventDefault();
+      spaNavigate(action.dataset.spaAction);
+      return;
+    }
+    var nav = e.target.closest(".spa-nav,[data-route]");
+    if (nav && nav.dataset.route) {
+      e.preventDefault();
+      spaNavigate(nav.dataset.route);
+      return;
+    }
+    var bc = e.target.closest(".breadcrumb a[data-route]");
+    if (bc) { e.preventDefault(); spaNavigate(bc.dataset.route); }
+  });
+
+  var menu = document.getElementById("navMenu");
+  if (menu) {
+    menu.addEventListener("click", function (e) {
+      var group = e.target.closest(".nav-group[data-group]");
+      var item = e.target.closest(".nav-item[data-item]");
+      if (group && group.dataset.noChildren === undefined) {
+        var id = group.dataset.group;
+        var ch = menu.querySelector('[data-children="' + id + '"]');
+        if (ch) ch.classList.toggle("open");
+        return;
+      }
+      if (item && item.dataset.route) {
+        menu.querySelectorAll(".nav-item.active").forEach(function (i) { i.classList.remove("active"); });
+        item.classList.add("active");
+        spaNavigate(item.dataset.route);
+      }
+    });
+  }
+
+  preloadAllCSS();
+  var initialRoute = "capability-center";
+  var initialCss = CSS_MAP[initialRoute];
+  if (initialCss) {
+    window.__spaCssCache[initialCss] = true;
+    var initialLink = getStyleLink(initialCss);
+    if (initialLink) initialLink.disabled = false;
+    disableInlineBusinessCss();
+  }
+  if (CSS_EXTRA_MAP[initialRoute]) window.__spaCssCache[CSS_EXTRA_MAP[initialRoute]] = true;
+  spaNavigate(initialRoute);
+  warmRoute("capability-intro");
+})();
+</script>
+
+<script>
+window.showToast = function(msg) {
+  var t = document.getElementById("spa-toast");
+  if (!t) { t = document.createElement("div"); t.id = "spa-toast"; t.className = "toast-msg"; document.body.appendChild(t); }
+  t.textContent = msg; t.style.display = "block";
+  setTimeout(function() { t.style.display = "none"; }, 2000);
+};
+</script>
+
+<script>var PAGE_TEMPLATE_CONFIG = {
+      tabLevels: 1,
+      page: {
+        title: "能力标题",
+        desc: "主标题能力描述内容显示主标题能力描述内容显示主标题能力描述内容显示主标题能力描述内容显示主标题能力描述内容显示主标题能力描述内容显示。"
+      },
+      subCapabilities: ["子能力一", "子能力二", "子能力三", "子能力四"],
+      functionTabs: ["能力介绍", "功能二", "功能三", "功能四"],
+      subCapability: {
+        title: "子能力标题",
+        desc: "标题能力描述内容显示标题能力描述内容显示标题能力描述内容显示标题能力描述内容显示标题能力描述内容显示标题能力。"
+      }
+    };
+
+    /**
+     * info 区模块配置（默认与画板一致，修改后调用 applyPageContentConfig）
+     */
+    var PAGE_CONTENT_CONFIG = {
+      capabilityValue: {
+        show: true,
+        showTitle: true,
+        showIntro: true,
+        showMetrics: true,
+        showCta: true,
+        title: "能力价值",
+        intro: "这是描述内容这是描述内容这是描述内容这是描述内容这是描述内容这是描述内容这是描述内容这是描述内容这是描述内容这是描述内容这是描述内容这是描述内容这是描述内容这是描述内容这是描述内容。",
+        ctaText: "开始接入",
+        metrics: [
+          { value: "10", unit: "%", label: "次日留存率平均提升" },
+          { value: "25", unit: "%", label: "7日留存率平均提升" }
+        ]
+      },
+      textDescription: {
+        show: true,
+        title: "文字描述",
+        items: [
+          "第一条描述内容第一条描述内容第一条描述内容",
+          "第二条描述内容第二条描述内容第二条描述内容"
+        ]
+      },
+      applicationExamples: {
+        show: true,
+        title: "应用示例",
+        items: [
+          { title: "标题 1", desc: "描述内容最多支持两行描述内容最多支持两行描述内容最多支持两行" },
+          { title: "标题 2", desc: "描述内容最多支持两行描述内容最多支持两行描述内容最多支持两行" },
+          { title: "标题 3", desc: "描述内容最多支持两行描述内容最多支持两行描述内容最多支持两行" },
+          { title: "标题 4", desc: "描述内容最多支持两行描述内容最多支持两行描述内容最多支持两行" }
+        ]
+      }
+    };
+
+    var METRIC_MIN = 2;
+    var METRIC_MAX = 4;
+
+    function renderCapabilityMetrics(items) {
+      var grid = document.getElementById("metrics-grid");
+      if (!grid) return;
+
+      var list = (items || []).slice(0, METRIC_MAX);
+      if (list.length < METRIC_MIN) {
+        console.warn("[能力价值] 至少需要 " + METRIC_MIN + " 项，当前为 " + list.length);
+        grid.innerHTML = "";
+        grid.removeAttribute("data-count");
+        return;
+      }
+
+      var count = list.length;
+      grid.setAttribute("data-count", String(count));
+      grid.innerHTML = "";
+
+      list.slice(0, count).forEach(function (item) {
+        var card = document.createElement("article");
+        card.className = "metric-card";
+
+        var iconWrap = document.createElement("div");
+        iconWrap.className = "metric-icon";
+        iconWrap.setAttribute("role", "img");
+        iconWrap.setAttribute("aria-label", item.iconAria || "能力提升趋势");
+        iconWrap.innerHTML =
+          '<img src="' + ICON_ASSETS + 'metric-value-rise.svg" width="48" height="48" alt="">';
+        card.appendChild(iconWrap);
+
+        var body = document.createElement("div");
+        body.className = "metric-card__body";
+
+        var valueRow = document.createElement("div");
+        valueRow.className = "metric-value";
+        valueRow.innerHTML =
+          '<span class="num">' + escapeHtml(item.value) + "</span>" +
+          (item.unit != null && item.unit !== ""
+            ? '<span class="pct">' + escapeHtml(item.unit) + "</span>"
+            : "");
+
+        var label = document.createElement("div");
+        label.className = "metric-label";
+        label.textContent = item.label || "";
+
+        body.appendChild(valueRow);
+        body.appendChild(label);
+        card.appendChild(body);
+        grid.appendChild(card);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderTextDescription(items) {
+      var listEl = document.getElementById("text-description-list");
+      if (!listEl) return;
+      listEl.innerHTML = "";
+      (items || []).forEach(function (text) {
+        var li = document.createElement("li");
+        li.textContent = text;
+        listEl.appendChild(li);
+      });
+    }
+
+    function resolveCapabilityValueParts(cfg) {
+      cfg = cfg || {};
+      if (cfg.show === false) return { showSection: false };
+      var showTitle = cfg.showTitle !== false && !!cfg.title;
+      var showIntro = cfg.showIntro !== false && !!cfg.intro;
+      var metrics = (cfg.metrics || []).slice(0, METRIC_MAX);
+      var showMetrics = cfg.showMetrics !== false && metrics.length >= METRIC_MIN;
+      var showCta = cfg.showCta !== false;
+      return {
+        showSection: showTitle || showIntro || showMetrics || showCta,
+        showTitle: showTitle,
+        showIntro: showIntro,
+        showMetrics: showMetrics,
+        showCta: showCta,
+        title: cfg.title || "",
+        intro: cfg.intro || "",
+        ctaText: cfg.ctaText || "开始接入",
+        metrics: showMetrics ? metrics : []
+      };
+    }
+
+    function sectionHasContent(key, cfg) {
+      if (!cfg || cfg.show === false) return false;
+      if (key === "capabilityValue") return resolveCapabilityValueParts(cfg).showSection;
+      if (key === "textDescription") return (cfg.items || []).length > 0;
+      if (key === "applicationExamples") return (cfg.items || []).length > 0;
+      return false;
+    }
+
+    function setInfoSectionVisible(key, visible) {
+      var el = document.querySelector('.info-section[data-section="' + key + '"]');
+      if (el) el.classList.toggle("is-hidden", !visible);
+    }
+
+    function togglePart(el, visible) {
+      if (el) el.classList.toggle("is-part-hidden", !visible);
+    }
+
+    function syncInfoEmptyState() {
+      var anyVisible = document.querySelectorAll(".info-section:not(.is-hidden)").length > 0;
+      var sections = document.getElementById("info-sections");
+      var card = document.querySelector('.card.info.tab-panel[data-panel="0"]');
+      if (sections) sections.classList.toggle("is-empty", !anyVisible);
+      if (card) card.classList.toggle("is-content-empty", !anyVisible);
+    }
+
+    function applyPageContentConfig(config) {
+      var cfg = config || PAGE_CONTENT_CONFIG;
+
+      var cv = cfg.capabilityValue || {};
+      var cvParts = resolveCapabilityValueParts(cv);
+      setInfoSectionVisible("capabilityValue", cvParts.showSection);
+      if (cvParts.showSection) {
+        var titleEl = document.getElementById("capability-value-title");
+        var introEl = document.getElementById("capability-value-intro");
+        var ctaEl = document.getElementById("capability-value-cta");
+        var metricsEl = document.getElementById("metrics-grid");
+        var subHeader = document.querySelector("#section-capability-value .sub-header");
+
+        if (titleEl) {
+          titleEl.textContent = cvParts.title;
+          togglePart(titleEl, cvParts.showTitle);
+        }
+        if (introEl) {
+          introEl.textContent = cvParts.intro;
+          togglePart(introEl, cvParts.showIntro);
+        }
+        if (ctaEl) {
+          ctaEl.textContent = cvParts.ctaText;
+          togglePart(ctaEl, cvParts.showCta);
+        }
+        if (metricsEl) togglePart(metricsEl, cvParts.showMetrics);
+        if (subHeader) {
+          togglePart(subHeader, cvParts.showTitle || cvParts.showIntro || cvParts.showCta);
+        }
+        if (cvParts.showMetrics) {
+          renderCapabilityMetrics(cvParts.metrics);
+        } else if (metricsEl) {
+          metricsEl.innerHTML = "";
+          metricsEl.removeAttribute("data-count");
+        }
+      }
+
+      var td = cfg.textDescription || {};
+      var showTd = sectionHasContent("textDescription", td);
+      setInfoSectionVisible("textDescription", showTd);
+      if (showTd) {
+        var tdTitle = document.getElementById("text-description-title");
+        if (tdTitle && td.title) tdTitle.textContent = td.title;
+        renderTextDescription(td.items);
+      }
+
+      var ex = cfg.applicationExamples || {};
+      var showEx = sectionHasContent("applicationExamples", ex);
+      setInfoSectionVisible("applicationExamples", showEx);
+      if (showEx) {
+        var exTitle = document.getElementById("application-examples-title");
+        if (exTitle && ex.title) exTitle.textContent = ex.title;
+        renderApplicationExamples(ex.items, 1);
+      } else {
+        renderApplicationExamples([], 1);
+      }
+
+      syncInfoEmptyState();
+    }
+
+    function isCollectionVariant() {
+      return (PAGE_TEMPLATE_CONFIG.tabLevels || 1) >= 2;
+    }
+
+    function syncCapabilityValueTitles(cvParts) {
+      var titleCol = document.getElementById("capability-value-title-collection");
+      var introCol = document.getElementById("capability-value-intro-collection");
+      if (titleCol) {
+        titleCol.textContent = cvParts.title;
+        titleCol.classList.toggle("is-part-hidden", !cvParts.showTitle);
+      }
+      if (introCol) {
+        introCol.textContent = cvParts.intro;
+        introCol.classList.toggle("is-part-hidden", !cvParts.showIntro);
+      }
+      var ctaCol = document.getElementById("collection-cta");
+      if (ctaCol) {
+        ctaCol.textContent = cvParts.ctaText;
+        togglePart(ctaCol, cvParts.showCta);
+      }
+    }
+
+  var _applyPageContentConfigBase = applyPageContentConfig;
+  applyPageContentConfig = function (config) {
+    _applyPageContentConfigBase(config);
+    var cv = (config || PAGE_CONTENT_CONFIG).capabilityValue || {};
+    syncCapabilityValueTitles(resolveCapabilityValueParts(cv));
+  };
+
+    function renderTabButtons(container, tabs, type) {
+      if (!container) return;
+      container.innerHTML = "";
+      (tabs || []).forEach(function (label, i) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tab" + (i === 0 ? " active" : "");
+        btn.textContent = label;
+        btn.dataset[type] = String(i);
+        container.appendChild(btn);
+      });
+    }
+
+    function applyPageTemplate(config) {
+      var cfg = config || PAGE_TEMPLATE_CONFIG;
+      PAGE_TEMPLATE_CONFIG = cfg;
+      var levels = cfg.tabLevels == null ? 1 : Number(cfg.tabLevels);
+      var collection = levels >= 2;
+
+      document.body.classList.toggle("variant-single", !collection);
+      document.body.classList.toggle("variant-collection", collection);
+
+      var page = cfg.page || {};
+      var titleEl = document.querySelector(".card.intro .page-title");
+      var descEl = document.querySelector(".card.intro .desc");
+      if (titleEl && page.title) titleEl.textContent = page.title;
+      if (descEl && page.desc) descEl.textContent = page.desc;
+
+      var sub = cfg.subCapability || {};
+      var subTitle = document.getElementById("sub-capability-title");
+      var subDesc = document.getElementById("sub-capability-desc");
+      if (subTitle && sub.title) subTitle.textContent = sub.title;
+      if (subDesc && sub.desc) subDesc.textContent = sub.desc;
+
+      var fnTabs = cfg.functionTabs || ["能力介绍", "功能二", "功能三", "功能四"];
+      if (collection) {
+        renderTabButtons(document.getElementById("tabs-sub"), cfg.subCapabilities, "line");
+        renderTabButtons(document.getElementById("tabs-function-btn"), fnTabs, "btn");
+      } else {
+        renderTabButtons(document.getElementById("tabs-function-line"), fnTabs, "line");
+      }
+
+      document.querySelectorAll(".template-switcher button").forEach(function (btn) {
+        var lv = Number(btn.dataset.tabLevels);
+        btn.classList.toggle("active", collection ? lv >= 2 : lv === 1);
+      });
+
+      initTabSwitching();
+}
+
+    function initTabSwitching() {
+      var lineTabs = document.querySelectorAll("#tabs-function-line .tab");
+      var subTabs = document.querySelectorAll("#tabs-sub .tab");
+      var btnTabs = document.querySelectorAll("#tabs-function-btn .tab");
+      var mainPanel = document.querySelector('.tab-panel[data-panel="0"]');
+      var placeholderPanel = document.querySelector('.tab-panel[data-panel="placeholder"]');
+
+      function setActive(tabs, idx) {
+        tabs.forEach(function (t, i) {
+          t.classList.toggle("active", i === idx);
+        });
+      }
+
+      function showMainPanel(show) {
+        if (mainPanel) {
+          mainPanel.classList.toggle("active", show);
+          mainPanel.hidden = !show;
+        }
+        if (placeholderPanel) {
+          placeholderPanel.classList.toggle("active", !show);
+          placeholderPanel.hidden = show;
+        }
+      }
+
+      lineTabs.forEach(function (tab, i) {
+        tab.onclick = function () {
+          setActive(lineTabs, i);
+          showMainPanel(i === 0);
+        };
+      });
+
+      subTabs.forEach(function (tab, i) {
+        tab.onclick = function () {
+          setActive(subTabs, i);
+        };
+      });
+
+      btnTabs.forEach(function (tab, i) {
+        tab.onclick = function () {
+          setActive(btnTabs, i);
+          showMainPanel(i === 0);
+        };
+      });
+
+      showMainPanel(true);
+    }
+
+    window.PAGE_TEMPLATE_CONFIG = PAGE_TEMPLATE_CONFIG;
+    window.PAGE_CONTENT_CONFIG = PAGE_CONTENT_CONFIG;
+    window.applyPageTemplate = applyPageTemplate;
+    window.applyPageContentConfig = applyPageContentConfig;
+    window.renderCapabilityMetrics = renderCapabilityMetrics;
+    window.renderTextDescription = renderTextDescription;
+
+    var EXAMPLE_PAGE_SIZE = 4;
+    var exampleCurrentPage = 1;
+
+    function getExampleTotalPages(total) {
+      return Math.max(1, Math.ceil(total / EXAMPLE_PAGE_SIZE));
+    }
+
+    function renderApplicationExamples(items, page) {
+      var grid = document.getElementById("examples-grid");
+      var pagination = document.getElementById("examples-pagination");
+      var pageText = document.getElementById("examples-page-text");
+      var prevBtn = document.getElementById("examples-prev");
+      var nextBtn = document.getElementById("examples-next");
+      if (!grid) return;
+
+      var list = items || [];
+      var total = list.length;
+      if (total === 0) {
+        grid.innerHTML = "";
+        grid.removeAttribute("data-count");
+        if (pagination) pagination.classList.add("is-hidden");
+        return;
+      }
+
+      var needPagination = total > EXAMPLE_PAGE_SIZE;
+      var totalPages = getExampleTotalPages(total);
+      var currentPage = page == null ? exampleCurrentPage : page;
+      if (currentPage < 1) currentPage = 1;
+      if (currentPage > totalPages) currentPage = totalPages;
+      exampleCurrentPage = currentPage;
+
+      var pageItems;
+      if (needPagination) {
+        var start = (currentPage - 1) * EXAMPLE_PAGE_SIZE;
+        pageItems = list.slice(start, start + EXAMPLE_PAGE_SIZE);
+      } else {
+        pageItems = list;
+      }
+
+      var colCount = Math.min(EXAMPLE_PAGE_SIZE, Math.max(1, pageItems.length));
+      grid.setAttribute("data-count", String(colCount));
+      grid.innerHTML = "";
+
+      pageItems.forEach(function (item) {
+        var col = document.createElement("article");
+        col.className = "ex-col";
+
+        var textBlock = document.createElement("div");
+        textBlock.className = "ex-col__text";
+
+        var title = document.createElement("h4");
+        title.textContent = item.title || "";
+
+        var desc = document.createElement("p");
+        desc.className = "ex-desc";
+        desc.textContent = item.desc || "";
+
+        textBlock.appendChild(title);
+        textBlock.appendChild(desc);
+
+        var media = document.createElement("div");
+        media.className = "ex-media";
+        if (item.mediaSrc) {
+          if (item.mediaType === "video") {
+            var video = document.createElement("video");
+            video.src = item.mediaSrc;
+            video.controls = true;
+            video.setAttribute("playsinline", "");
+            media.appendChild(video);
+          } else {
+            var img = document.createElement("img");
+            img.src = item.mediaSrc;
+            img.alt = item.title || "";
+            media.appendChild(img);
+          }
+        } else {
+          media.textContent = item.mediaPlaceholder || "支持图片、视频";
+        }
+
+        col.appendChild(textBlock);
+        col.appendChild(media);
+        grid.appendChild(col);
+      });
+
+      if (pagination) {
+        if (needPagination) {
+          pagination.classList.remove("is-hidden");
+          if (pageText) pageText.textContent = currentPage + " / " + totalPages;
+          if (prevBtn) prevBtn.disabled = currentPage <= 1;
+          if (nextBtn) nextBtn.disabled = currentPage >= totalPages;
+        } else {
+          pagination.classList.add("is-hidden");
+        }
+      }
+    }
+
+    function initApplicationExamplesPagination() {
+      var prevBtn = document.getElementById("examples-prev");
+      var nextBtn = document.getElementById("examples-next");
+      if (prevBtn) {
+        prevBtn.addEventListener("click", function () {
+          if (exampleCurrentPage > 1) {
+            var items = (PAGE_CONTENT_CONFIG.applicationExamples || {}).items || [];
+            renderApplicationExamples(items, exampleCurrentPage - 1);
+          }
+        });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener("click", function () {
+          var items = (PAGE_CONTENT_CONFIG.applicationExamples || {}).items || [];
+          var totalPages = getExampleTotalPages(items.length);
+          if (exampleCurrentPage < totalPages) {
+            renderApplicationExamples(items, exampleCurrentPage + 1);
+          }
+        });
+      }
+    }
+
+    window.renderApplicationExamples = renderApplicationExamples;
+    initApplicationExamplesPagination();
+
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      if (params.has("tabs")) {
+        PAGE_TEMPLATE_CONFIG.tabLevels = Number(params.get("tabs")) || 1;
+      }
+      document.getElementById("switch-single").addEventListener("click", function () {
+        PAGE_TEMPLATE_CONFIG.tabLevels = 1;
+});
+      document.getElementById("switch-collection").addEventListener("click", function () {
+        PAGE_TEMPLATE_CONFIG.tabLevels = 2;
+});
+})();</script><script>var LIST_PAGE_CONFIG = {
+      variant: null,
+      tabLevels: 1,
+      filterPlacement: "inside",
+      page: {
+        title: "能力标题",
+        functionTitle: "功能标题",
+        description: "主标题能力描述内容显示主标题能力描述内容显示主标题能力描述内容显示主标题能力描述内容显示主标题能力描述内容显示主标题能力描述内容显示。",
+        breadcrumb: true,
+        introMeta: true
+      },
+      tabs: {
+        line: ["能力介绍", "功能二", "功能三", "功能四"],
+        lineCollection: ["子能力一", "子能力二", "子能力三", "子能力四"],
+        lineFilterOutside: ["能力一", "能力二", "能力三", "能力四"],
+        buttonCollection: ["能力介绍", "能力管理", "功能三", "功能四"],
+        buttonFilterOutside: ["全部", "能力介绍", "能力管理"],
+        lineDefault: 0,
+        buttonDefault: 1
+      },
+      list: { cardTitle: "功能列表" },
+      filter: { primaryLabel: "新建能力" }
+    };
+
+    function resolveListVariant(cfg) {
+      if (cfg.variant) return cfg.variant;
+      if (cfg.filterPlacement === "outside") return "filter-outside";
+      if ((cfg.tabLevels || 1) >= 2) return "collection";
+      return "single";
+    }
+
+    function renderLineTabs(items, active) {
+      var el = document.getElementById("line-tabs");
+      if (!el) return;
+      el.innerHTML = items.map(function (label, i) {
+        return '<button type="button" class="tab' + (i === active ? " active" : "") + '" data-line="' + i + '">' + label + '</button>';
+      }).join("");
+    }
+
+    function renderButtonTabs(items, active) {
+      var el = document.getElementById("button-tabs");
+      if (!el || !items || !items.length) { if (el) el.innerHTML = ""; return; }
+      el.innerHTML = items.map(function (label, i) {
+        return '<button type="button" class="tab' + (i === active ? " active" : "") + '" data-btn="' + i + '">' + label + '</button>';
+      }).join("");
+    }
+
+    function renderTableRows(tbodyId) {
+      var tbody = document.getElementById(tbodyId);
+      if (!tbody || tbody.dataset.rendered) return;
+      var LOGO = TABLE_LOGO_SVG;
+      var rows = [];
+      for (var i = 0; i < 10; i++) {
+        rows.push(
+          '<tr><td><div class="cell-media"><div class="cell-logo">' + LOGO + '</div><span>名称名称名称名称</span></div></td>' +
+          '<td>普通字段</td>' +
+          '<td><span class="state-tag" data-state="succeed">已完成</span></td>' +
+          '<td><span class="ui-tag-sm" data-state="succeed">Tag</span></td>' +
+          '<td>2026-01-01</td>' +
+          '<td class="col-action"><div class="cell-actions">' +
+          '<a href="#" class="action-link">操作一</a><a href="#" class="action-link">操作二</a><a href="#" class="action-link">操作三</a>' +
+          '<button type="button" class="action-more" aria-label="更多">' + ACTION_MORE_SVG + '</button>' +
+          '</div></td></tr>'
+        );
+      }
+      tbody.innerHTML = rows.join("");
+      tbody.dataset.rendered = "1";
+    }
+
+    function applyListPageConfig(config) {
+      var cfg = config || LIST_PAGE_CONFIG;
+      LIST_PAGE_CONFIG = cfg;
+      var variant = resolveListVariant(cfg);
+      document.body.setAttribute("data-variant", variant);
+
+      var page = cfg.page || {};
+      var tabs = cfg.tabs || {};
+      var titleEl = document.getElementById("list-page-title");
+      var descEl = document.getElementById("list-page-desc");
+      var fnTitle = document.getElementById("list-function-title");
+      var cardTitle = document.getElementById("list-card-title");
+      var meta = document.getElementById("list-intro-meta");
+      var breadcrumb = document.querySelector(".breadcrumb");
+      if (titleEl && page.title != null) titleEl.textContent = page.title;
+      if (descEl && page.description != null) descEl.textContent = page.description;
+      if (fnTitle && page.functionTitle != null) fnTitle.textContent = page.functionTitle;
+      if (cardTitle && cfg.list && cfg.list.cardTitle != null) cardTitle.textContent = cfg.list.cardTitle;
+      if (meta) meta.style.display = page.introMeta === false ? "none" : "";
+
+      var filter = cfg.filter || {};
+      if (filter.primaryLabel) {
+        var createBtn = document.getElementById("btn-create");
+        if (createBtn) createBtn.textContent = filter.primaryLabel;
+        document.querySelectorAll(".list-toolbar .btn-primary, .toolbar-actions .btn-primary").forEach(function (btn) {
+          if (!createBtn || btn !== createBtn) btn.textContent = filter.primaryLabel;
+        });
+      }
+
+      if (variant === "single") {
+        renderLineTabs(tabs.line || [], tabs.lineDefault || 0);
+        renderButtonTabs(null);
+      } else if (variant === "collection") {
+        renderLineTabs(tabs.lineCollection || tabs.line || [], tabs.lineDefault || 0);
+        renderButtonTabs(tabs.buttonCollection || [], tabs.buttonDefault != null ? tabs.buttonDefault : 1);
+      } else {
+        renderLineTabs(tabs.lineFilterOutside || tabs.line || [], tabs.lineDefault || 0);
+        renderButtonTabs(tabs.buttonFilterOutside || [], 0);
+      }
+
+      renderTableRows("table-body");
+      renderTableRows("table-body-single");
+      document.title = (page.title || page.functionTitle || "信息查询") + " — 信息查询";
+
+      var lineTabs = document.querySelectorAll(".tabs-line .tab");
+      var btnTabs = document.querySelectorAll(".tabs-btn .tab");
+      lineTabs.forEach(function (tab, i) {
+        tab.onclick = function () {
+          lineTabs.forEach(function (t, j) { t.classList.toggle("active", j === i); });
+        };
+      });
+      btnTabs.forEach(function (tab, i) {
+        tab.onclick = function () {
+          btnTabs.forEach(function (t, j) { t.classList.toggle("active", j === i); });
+        };
+      });
+    }
+
+    window.LIST_PAGE_CONFIG = LIST_PAGE_CONFIG;
+    window.applyListPageConfig = applyListPageConfig;
+    window.resolveListVariant = resolveListVariant;
+</script><script>var FORM_FIELD_CONFIG = {
+      variant: "single",
+      page: {
+        title: "页面标题",
+        description: "一句话描述能力内容"
+      },
+      meta: {
+        showAccess: true,
+        showGuide: true,
+        accessLabel: "当前接入:",
+        capabilityName: "能力名称",
+        guideText: "能力接入指引",
+        guideHref: "#"
+      },
+      preview: {
+        show: true,
+        title: "预览图",
+        tabs: ["选项一", "选项二"],
+        caption: "预览图片标题&介绍"
+      },
+      footer: {
+        show: true,
+        cancelText: "取消",
+        submitText: "提交"
+      },
+      fields: {
+        infoName: { show: true, label: "信息名称", value: "信息名称" },
+        numberInput: {
+          show: true,
+          label: "数字输入框",
+          required: true,
+          help: true,
+          showError: true,
+          errorText: "错误描述文本",
+          rows: [
+            { label: "原价", suffix: "元", value: "0" },
+            { label: "现价", suffix: "元", value: "0" }
+          ]
+        },
+        select: { show: true, label: "选择框", required: true, placeholder: "请选择", hint: "选择框描述文本" },
+        searchSelect: { show: true, label: "搜索框", required: true, placeholder: "请选择", hint: "搜索框描述文本" },
+        textInput: { show: true, label: "输入框", required: true, placeholder: "请输入内容", maxLength: 30, hint: "输入框描述文本" },
+        textarea: { show: true, label: "文本输入框", required: true, placeholder: "请输入内容", maxLength: 100, hint: "文本输入框描述文本" },
+        timePicker: { show: true, label: "时间筛选", required: true, placeholder: "请选择时间", hint: "时间筛选描述文本" },
+        datePicker: { show: true, label: "日期筛选", required: true, placeholder: "请选择日期", hint: "日期筛选描述文本" },
+        dateRange: { show: true, label: "日期范围筛选", required: true, startPlaceholder: "开始日期", endPlaceholder: "结束日期", hint: "日期筛选描述文本" },
+        uploadSquare: { show: true, label: "示例图片", required: true, sizeClass: "size-1x1", hint: "示例图片描述文本，比例：1:1" },
+        uploadWide: { show: true, label: "示例图片", required: true, sizeClass: "size-16x9", hint: "示例图片描述文本，比例：16:9" },
+        addButton: { show: true, label: "添加按钮", required: true, buttonText: "添加内容", hint: "添加描述文本" },
+        radio: {
+          show: true,
+          label: "单选框",
+          required: true,
+          hint: "选项描述文本",
+          name: "demo-radio",
+          options: [
+            { label: "选项一", value: "1", checked: true },
+            { label: "选项二", value: "2" },
+            { label: "选项二", value: "3" },
+            { label: "选项二", value: "4" }
+          ]
+        },
+        checkbox: {
+          show: true,
+          label: "复选框",
+          required: true,
+          hint: "选项描述文本",
+          options: [
+            { label: "选择框一", value: "1", checked: true },
+            { label: "选择框二", value: "2" },
+            { label: "选择框三", value: "3" },
+            { label: "选择框四", value: "4" }
+          ]
+        }
+      },
+      sections: null
+    };
+
+    var LAYERED_SECTIONS = [
+      {
+        key: "basic",
+        show: true,
+        title: "信息标题",
+        fields: ["infoName", "numberInput", "select", "searchSelect", "textInput", "textarea"]
+      },
+      {
+        key: "advanced",
+        show: true,
+        title: "信息标题",
+        fields: ["timePicker", "datePicker", "dateRange", "uploadSquare", "uploadWide",
+                 "addButton", "radio", "checkbox"]
+      }
+    ];
+
+    var ICON_PLUS_SVG =
+      '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+      '<path d="M8 3.33333V12.6667M3.33333 8H12.6667" stroke="rgba(28,31,35,0.6)" stroke-width="1.33333" stroke-linecap="round"/></svg>';
+    var ICON_CALENDAR_SVG =
+      '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+      '<g transform="translate(1.3333333333 1.3333333333) scale(0.5555555556)">' +
+      '<path fill-rule="evenodd" clip-rule="evenodd" d="M4 20V8H20V20H4ZM2 4C2 2.89543 2.89543 2 4 2H20C21.1046 2 22 2.89543 22 4V20C22 21.1046 21.1046 22 20 22H4C2.89543 22 2 21.1046 2 20V4ZM6 10.5C6 10.2239 6.22386 10 6.5 10H8.5C8.77614 10 9 10.2239 9 10.5V12.5C9 12.7761 8.77614 13 8.5 13H6.5C6.22386 13 6 12.7761 6 12.5V10.5ZM6.5 15C6.22386 15 6 15.2239 6 15.5V17.5C6 17.7761 6.22386 18 6.5 18H8.5C8.77614 18 9 17.7761 9 17.5V15.5C9 15.2239 8.77614 15 8.5 15H6.5ZM10.5 10.5C10.5 10.2239 10.7239 10 11 10H13C13.2761 10 13.5 10.2239 13.5 10.5V12.5C13.5 12.7761 13.2761 13 13 13H11C10.7239 13 10.5 12.7761 10.5 12.5V10.5ZM11 15C10.7239 15 10.5 15.2239 10.5 15.5V17.5C10.5 17.7761 10.7239 18 11 18H13C13.2761 18 13.5 17.7761 13.5 17.5V15.5C13.5 15.2239 13.2761 15 13 15H11ZM15 10.5C15 10.2239 15.2239 10 15.5 10H17.5C17.7761 10 18 10.2239 18 10.5V12.5C18 12.7761 17.7761 13 17.5 13H15.5C15.2239 13 15 12.7761 15 12.5V10.5ZM15.5 15C15.2239 15 15 15.2239 15 15.5V17.5C15 17.7761 15.2239 18 15.5 18H17.5C17.7761 18 18 17.7761 18 17.5V15.5C18 15.2239 17.7761 15 17.5 15H15.5Z" fill="rgba(28,31,35,0.35)"/></g></svg>';
+    var ICON_CLOCK_SVG =
+      '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+      '<g transform="translate(1.3333333333 1.3333333333) scale(0.5555555556)">' +
+      '<path fill-rule="evenodd" clip-rule="evenodd" d="M12 23C18.0751 23 23 18.0751 23 12C23 5.92487 18.0751 1 12 1C5.92487 1 1 5.92487 1 12C1 18.0751 5.92487 23 12 23ZM13.5 6.5V11.3787L17.0607 14.9393C17.6464 15.5251 17.6464 16.4749 17.0607 17.0607C16.4749 17.6464 15.5251 17.6464 14.9393 17.0607L10.9393 13.0607C10.658 12.7794 10.5 12.3978 10.5 12V6.5C10.5 5.67157 11.1716 5 12 5C12.8284 5 13.5 5.67157 13.5 6.5Z" fill="rgba(28,31,35,0.35)"/></g></svg>';
+    var ICON_HELP_16_SVG =
+      '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+      '<path fill-rule="evenodd" clip-rule="evenodd" d="M8 14.6667C11.6819 14.6667 14.6667 11.6819 14.6667 8C14.6667 4.3181 11.6819 1.33333 8 1.33333C4.3181 1.33333 1.33333 4.3181 1.33333 8C1.33333 11.6819 4.3181 14.6667 8 14.6667ZM7.88477 9.32161C7.23438 9.32161 6.8877 8.8737 6.8877 8.32861C6.8877 7.59375 7.18587 7.16992 8.20459 6.49023C8.68441 6.15267 9.0249 5.8418 9.0249 5.35449C9.0249 4.71582 8.53467 4.29883 7.81592 4.29883C7.20215 4.29883 6.81348 4.49805 6.48096 4.90462C6.21436 5.23079 5.98828 5.35449 5.66309 5.35449C5.12923 5.35449 4.88867 4.9873 4.88867 4.57031C4.88867 4.14681 5.15755 3.71582 5.55013 3.36556C6.13574 2.84212 6.95801 2.49902 8.30176 2.49902C10.2539 2.49902 11.6279 3.50684 11.6279 5.18164C11.6279 6.625 10.9648 7.22559 10.166 7.83496C9.51758 8.35352 9.22559 8.68359 9.00977 9.28613C8.77051 9.78027 8.5625 10.0605 7.88477 9.32161ZM7.87158 12.2432C7.27002 12.2432 6.79346 11.8672 6.79346 11.2656C6.79346 10.6641 7.27002 10.2881 7.87158 10.2881C8.47314 10.2881 8.93604 10.6641 8.93604 11.2656C8.93604 11.8672 8.47314 12.2432 7.87158 12.2432Z" fill="rgba(23,26,28,0.45)"/></svg>';
+
+    function getAllFormCells() {
+      return Array.prototype.slice.call(document.querySelectorAll(".form-cell[data-field]"));
+    }
+
+    function setFieldVisibility(cell, show) {
+      if (!cell) return;
+      cell.classList.toggle("is-hidden", show === false);
+    }
+
+    function setLabelRequired(cell, cfg) {
+      var labelEl = cell.querySelector('[data-role="label"]');
+      if (!labelEl || cfg.label == null) return;
+      while (labelEl.firstChild) labelEl.removeChild(labelEl.firstChild);
+      labelEl.appendChild(document.createTextNode(cfg.label));
+      if (cfg.help) {
+        var help = document.createElement("span");
+        help.className = "label-help";
+        help.setAttribute("aria-hidden", "true");
+        help.innerHTML = ICON_HELP_16_SVG;
+        labelEl.appendChild(help);
+      }
+      if (cfg.required === true) {
+        var req = document.createElement("span");
+        req.className = "req";
+        req.setAttribute("data-role", "req");
+        req.textContent = "*";
+        labelEl.appendChild(req);
+      }
+    }
+
+    function setHint(cell, hint) {
+      var hintEl = cell.querySelector('[data-role="hint"]');
+      if (!hintEl) return;
+      if (hint == null || hint === "") {
+        hintEl.style.display = "none";
+      } else {
+        hintEl.style.display = "";
+        hintEl.textContent = hint;
+      }
+    }
+
+    function renderNumberRows(cell, rows) {
+      var wrap = cell.querySelector('[data-role="number-rows"]');
+      if (!wrap) return;
+      wrap.innerHTML = "";
+      (rows || []).forEach(function (row) {
+        var div = document.createElement("div");
+        div.className = "number-row";
+        div.innerHTML =
+          '<span class="sub-label">' + row.label + '</span>' +
+          '<input class="ctrl ctrl-input" type="text" value="' + (row.value || "") + '" readonly />' +
+          '<span class="suffix">' + (row.suffix || "") + '</span>';
+        wrap.appendChild(div);
+      });
+    }
+
+    function renderRadioOptions(cell, cfg) {
+      var wrap = cell.querySelector('[data-role="options"]');
+      if (!wrap) return;
+      wrap.innerHTML = "";
+      var name = cfg.name || "form-radio";
+      (cfg.options || []).forEach(function (opt, i) {
+        var id = name + "-" + (opt.value != null ? opt.value : i);
+        var label = document.createElement("label");
+        label.className = "choice-item";
+        label.innerHTML =
+          '<input type="radio" name="' + name + '" id="' + id + '"' + (opt.checked ? " checked" : "") + " />" +
+          '<span class="radio-dot"></span>' + opt.label;
+        wrap.appendChild(label);
+      });
+    }
+
+    function renderCheckboxOptions(cell, cfg) {
+      var wrap = cell.querySelector('[data-role="options"]');
+      if (!wrap) return;
+      wrap.innerHTML = "";
+      (cfg.options || []).forEach(function (opt, i) {
+        var id = "form-checkbox-" + (opt.value != null ? opt.value : i);
+        var label = document.createElement("label");
+        label.className = "choice-item";
+        label.innerHTML =
+          '<input type="checkbox" id="' + id + '"' + (opt.checked ? " checked" : "") + " />" +
+          '<span class="check-box"></span>' + opt.label;
+        wrap.appendChild(label);
+      });
+    }
+
+    function bindPreviewTabs(container) {
+      if (!container) return;
+      container.querySelectorAll("button").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          container.querySelectorAll("button").forEach(function (b) {
+            b.classList.toggle("active", b === btn);
+          });
+        });
+      });
+    }
+
+    function renderPreviewTabs(tabs) {
+      var container = document.getElementById("form-preview-tabs");
+      if (!container) return;
+      var list = (tabs || []).slice(0, 3);
+      container.innerHTML = "";
+      container.classList.toggle("is-hidden", list.length <= 1);
+      if (list.length <= 1) return;
+      list.forEach(function (text, i) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = text;
+        if (i === 0) btn.classList.add("active");
+        btn.setAttribute("data-preview", String(i));
+        container.appendChild(btn);
+      });
+      bindPreviewTabs(container);
+    }
+
+    function applyFieldToCell(cell, key, f) {
+      if (!cell || !f) return;
+      setFieldVisibility(cell, f.show !== false);
+      if (f.show === false) return;
+
+      if (key === "infoName") {
+        setLabelRequired(cell, f);
+        var valEl = cell.querySelector('[data-role="value"]');
+        if (valEl && f.value != null) valEl.textContent = f.value;
+        return;
+      }
+      if (key === "numberInput") {
+        setLabelRequired(cell, f);
+        renderNumberRows(cell, f.rows);
+        var errWrap = cell.querySelector('[data-role="error"]');
+        if (errWrap) {
+          errWrap.style.display = f.showError ? "" : "none";
+          var errText = errWrap.querySelector('[data-role="error-text"]');
+          if (errText && f.errorText != null) errText.textContent = f.errorText;
+        }
+        return;
+      }
+      if (key === "radio") {
+        setLabelRequired(cell, f);
+        setHint(cell, f.hint);
+        renderRadioOptions(cell, f);
+        return;
+      }
+      if (key === "checkbox") {
+        setLabelRequired(cell, f);
+        setHint(cell, f.hint);
+        renderCheckboxOptions(cell, f);
+        return;
+      }
+      if (key === "addButton") {
+        setLabelRequired(cell, f);
+        setHint(cell, f.hint);
+        var btnText = cell.querySelector('[data-role="btn-text"]');
+        if (btnText && f.buttonText != null) btnText.textContent = f.buttonText;
+        return;
+      }
+      if (key.indexOf("upload") === 0) {
+        setLabelRequired(cell, f);
+        setHint(cell, f.hint);
+        var upload = cell.querySelector('[data-role="upload"]');
+        if (upload && f.sizeClass) {
+          upload.className = "upload-card " + f.sizeClass;
+          if (!upload.querySelector("svg, img")) {
+            upload.innerHTML = ICON_PLUS_SVG;
+          }
+        }
+        return;
+      }
+      setLabelRequired(cell, f);
+      setHint(cell, f.hint);
+      var control = cell.querySelector('[data-role="control"]');
+      if (control && f.placeholder != null) control.placeholder = f.placeholder;
+      var counter = cell.querySelector('[data-role="counter"]');
+      if (counter && f.maxLength != null) counter.textContent = "0/" + f.maxLength;
+      if (key === "dateRange") {
+        var start = cell.querySelector('[data-role="start"]');
+        var end = cell.querySelector('[data-role="end"]');
+        if (start && f.startPlaceholder != null) start.textContent = f.startPlaceholder;
+        if (end && f.endPlaceholder != null) end.textContent = f.endPlaceholder;
+      }
+      var select = cell.querySelector("select.ctrl-select");
+      if (select && f.placeholder != null) select.innerHTML = '<option>' + f.placeholder + "</option>";
+    }
+
+    function renderSections(sections, fields) {
+      var container = document.getElementById("form-sections");
+      var formBody = document.getElementById("form-body");
+      if (!container || !formBody) return;
+
+      var cells = getAllFormCells();
+      var cellMap = {};
+      cells.forEach(function (cell) {
+        cellMap[cell.getAttribute("data-field")] = cell;
+      });
+
+      if (!sections || sections.length === 0) {
+        container.innerHTML = "";
+        var defaultSection = document.createElement("section");
+        defaultSection.className = "form-section";
+        defaultSection.setAttribute("data-section", "default");
+        defaultSection.appendChild(formBody);
+        container.appendChild(defaultSection);
+        Object.keys(fields).forEach(function (key) {
+          applyFieldToCell(cellMap[key], key, fields[key]);
+        });
+        return;
+      }
+
+      container.innerHTML = "";
+      sections.forEach(function (sec) {
+        var sectionEl = document.createElement("section");
+        sectionEl.className = "form-section";
+        sectionEl.setAttribute("data-section", sec.key || "");
+        var visibleCount = 0;
+        var body = document.createElement("div");
+        body.className = "form-body";
+
+        if (sections.length > 1 && sec.title) {
+          var title = document.createElement("h3");
+          title.className = "section-title";
+          title.textContent = sec.title;
+          sectionEl.appendChild(title);
+        }
+
+        (sec.fields || []).forEach(function (key) {
+          var cell = cellMap[key];
+          var f = fields[key];
+          if (!cell || !f || f.show === false) return;
+          body.appendChild(cell);
+          applyFieldToCell(cell, key, f);
+          visibleCount++;
+        });
+
+        sectionEl.appendChild(body);
+        var hideSection = sec.show === false || visibleCount === 0;
+        sectionEl.classList.toggle("is-hidden", hideSection);
+        if (!hideSection) container.appendChild(sectionEl);
+      });
+    }
+
+    function applyFormFieldConfig(config) {
+      var cfg = config || FORM_FIELD_CONFIG;
+      var page = cfg.page || {};
+      var meta = cfg.meta || {};
+      var preview = cfg.preview || {};
+      var footer = cfg.footer || {};
+      var fields = cfg.fields || {};
+
+      var titleEl = document.getElementById("form-page-title");
+      var descEl = document.getElementById("form-page-desc");
+      if (titleEl && page.title != null) titleEl.textContent = page.title;
+      if (descEl && page.description != null) descEl.textContent = page.description;
+
+      var accessEl = document.getElementById("form-meta-access");
+      var guideEl = document.getElementById("form-meta-guide");
+      if (accessEl) accessEl.classList.toggle("is-hidden", meta.showAccess === false);
+      if (guideEl) guideEl.classList.toggle("is-hidden", meta.showGuide === false);
+      var accessLabel = document.getElementById("form-meta-access-label");
+      var capName = document.getElementById("form-meta-capability-name");
+      var guideText = document.getElementById("form-meta-guide-text");
+      if (accessLabel && meta.accessLabel != null) accessLabel.textContent = meta.accessLabel;
+      if (capName && meta.capabilityName != null) capName.textContent = meta.capabilityName;
+      if (guideText && meta.guideText != null) guideText.textContent = meta.guideText;
+      if (guideEl && meta.guideHref != null) guideEl.href = meta.guideHref;
+
+      var formRow = document.querySelector(".form-row");
+      var showPreview = preview.show !== false;
+      if (formRow) formRow.classList.toggle("no-preview", !showPreview);
+
+      var previewCard = document.getElementById("form-preview");
+      if (previewCard) previewCard.classList.toggle("is-hidden", !showPreview);
+      var previewTitle = document.getElementById("form-preview-title");
+      var previewCaption = document.getElementById("form-preview-caption");
+      if (previewTitle && preview.title != null) previewTitle.textContent = preview.title;
+      if (previewCaption && preview.caption != null) previewCaption.textContent = preview.caption;
+      if (preview.tabs) renderPreviewTabs(preview.tabs);
+
+      var footerEl = document.getElementById("form-footer");
+      if (footerEl) footerEl.classList.toggle("is-hidden", footer.show === false);
+      var cancelBtn = document.getElementById("form-btn-cancel");
+      var submitBtn = document.getElementById("form-btn-submit");
+      if (cancelBtn && footer.cancelText != null) cancelBtn.textContent = footer.cancelText;
+      if (submitBtn && footer.submitText != null) submitBtn.textContent = footer.submitText;
+
+      var sections = cfg.sections;
+      if (cfg.variant === "layered" && !sections) sections = LAYERED_SECTIONS;
+      renderSections(sections, fields);
+      mountSuffixIcons();
+    }
+
+    function mountSuffixIcons() {
+      document.querySelectorAll('[data-field="timePicker"] .ctrl-suffix-icon').forEach(function (el) {
+        el.innerHTML = ICON_CLOCK_SVG;
+      });
+      document.querySelectorAll('[data-field="datePicker"] .ctrl-suffix-icon, [data-field="dateRange"] .date-range-suffix').forEach(function (el) {
+        el.innerHTML = ICON_CALENDAR_SVG;
+      });
+    }
+
+    window.FORM_FIELD_CONFIG = FORM_FIELD_CONFIG;
+    window.applyFormFieldConfig = applyFormFieldConfig;
+    window.LAYERED_SECTIONS = LAYERED_SECTIONS;
+    /* 默认展示分层信息模块（画板 2286:31417） */
+    FORM_FIELD_CONFIG.variant = "layered";
+    FORM_FIELD_CONFIG.sections = LAYERED_SECTIONS;
+    applyFormFieldConfig(FORM_FIELD_CONFIG);</script>
+<script>
+window.init_capability_intro = function () {
+  var main = document.getElementById("contentArea").querySelector(".main");
+  if (!main) return;
+  PAGE_TEMPLATE_CONFIG.tabLevels = 1;
+  PAGE_TEMPLATE_CONFIG.functionTabs = ["能力介绍", "接入管理"];
+  document.body.classList.add("variant-single");
+  document.body.classList.remove("variant-collection");
+  var metricsEl = main.querySelector("#metrics-grid");
+  if (metricsEl) {
+    metricsEl.innerHTML = "";
+    metricsEl.removeAttribute("data-count");
+    metricsEl.classList.add("is-part-hidden");
+  }
+  var lineTabs = main.querySelectorAll(".tabs-line.single-only .tab");
+  lineTabs.forEach(function (tab, i) {
+    tab.onclick = function () {
+      lineTabs.forEach(function (t, j) { t.classList.toggle("active", j === i); });
+      main.querySelectorAll(".tab-panel").forEach(function (p) { p.hidden = true; p.classList.remove("active"); });
+      if (i === 0) {
+        var p0 = main.querySelector('.tab-panel[data-panel="0"]');
+        if (p0) { p0.hidden = false; p0.classList.add("active"); }
+      } else {
+        var po = main.querySelector('.tab-panel[data-panel="onboard"]');
+        if (po) { po.hidden = false; po.classList.add("active"); }
+        window.ensureLazyRouteStyles("capability-intro", function () {
+          if (window.renderOnboard) window.renderOnboard();
+          if (window.initSemiWidgets) window.initSemiWidgets(po);
+        });
+      }
+    };
+  });
+  var ctaBtn = main.querySelector("#capability-value-cta");
+  if (ctaBtn) ctaBtn.onclick = function () {
+    if (lineTabs[1]) lineTabs[1].click();
+  };
+};
+</script><script>
+window.init_gift_list = function () {
+  var main = document.getElementById("contentArea").querySelector(".main");
+  if (!main) return;
+  var tb = document.getElementById("table-body");
+  var tbs = document.getElementById("table-body-single");
+  if (tb) tb.dataset.rendered = "1";
+  if (tbs) tbs.dataset.rendered = "1";
+  LIST_PAGE_CONFIG.variant = "collection";
+  LIST_PAGE_CONFIG.tabLevels = 2;
+  LIST_PAGE_CONFIG.page = {
+    title: "道具&礼包营销",
+    description: "开平提供组件化的道具礼包营销能力，厂商可根据不同经营目标，选择经营场景配置道具和礼包列表，促进游戏转化提升用户留存。",
+    introMeta: true,
+    breadcrumb: true
+  };
+  LIST_PAGE_CONFIG.tabs = {
+    lineCollection: ["道具列表", "礼包列表", "数据管理"],
+    buttonCollection: ["直播礼包", "付费礼包", "游戏站礼包", "平台托管礼包", "全端经营礼包"],
+    lineDefault: 1,
+    buttonDefault: 4
+  };
+  LIST_PAGE_CONFIG.filter = { primaryLabel: "新建礼包" };
+  applyListPageConfig(LIST_PAGE_CONFIG);
+  document.body.setAttribute("data-variant", "collection");
+  var metaRow = main.querySelector("#list-intro-meta");
+  if (metaRow && true) {
+    metaRow.classList.add("force-show");
+    metaRow.style.display = "flex";
+  }
+  var meta = main.querySelector(".meta-row .meta-item span:last-child");
+  if (meta) meta.textContent = "抖音";
+  var bc = main.querySelector(".breadcrumb");
+  if (bc) bc.innerHTML = "<a href=\"#\" data-route=\"capability-center\">能力中心</a><span class=\"sep\">/</span><span class=\"current\">道具&礼包营销</span>";
+  var action = "gift-create";
+  main.querySelectorAll('[data-spa-action], .btn-primary').forEach(function(b) {
+    if ((b.textContent || "").indexOf("新建") >= 0 && action) {
+      b.setAttribute("data-spa-action", action);
+      b.onclick = function(e) { e.preventDefault(); spaNavigate(action); };
+    }
+  });
+  renderTable_gift_list();
+};
+
+function renderTable_gift_list() {
+  var panel = document.getElementById("info-panel-card") || document.getElementById("list-panel-card");
+  var tbody = document.getElementById("table-body");
+  if (!tbody) return;
+  var rows = [{"name": "互通畅玩礼包", "id": "G10001", "scene": "全端经营礼包", "state": "underway", "label": "审核中", "stock": "—/—", "period": "2026-07-01 ~ 2026-12-31", "ops": ["查看详情", "下架"]}, {"name": "全端审核礼包A", "id": "G10005", "scene": "全端经营礼包", "state": "underway", "label": "审核中", "stock": "—/500", "period": "2026-08-01 ~ 2026-12-31", "ops": ["查看详情", "下架"]}, {"name": "全端审核礼包B", "id": "G10006", "scene": "全端经营礼包", "state": "underway", "label": "审核中", "stock": "—/300", "period": "2026-08-15 ~ 2026-11-30", "ops": ["查看详情", "下架"]}, {"name": "全端新手礼包", "id": "G10002", "scene": "全端经营礼包", "state": "Effective", "label": "生效中", "stock": "800/1000", "period": "2026-06-01 ~ 2026-09-30", "ops": ["查看详情", "下架"]}, {"name": "回流激励礼包", "id": "G10003", "scene": "全端经营礼包", "state": "Effective", "label": "生效中", "stock": "500/500", "period": "2026-05-01 ~ 2026-08-31", "ops": ["查看详情", "下架"]}, {"name": "活跃留存礼包", "id": "G10007", "scene": "全端经营礼包", "state": "Effective", "label": "生效中", "stock": "120/200", "period": "2026-06-15 ~ 2026-10-15", "ops": ["查看详情", "下架"]}, {"name": "夏日互通礼包", "id": "G10008", "scene": "全端经营礼包", "state": "Effective", "label": "生效中", "stock": "50/100", "period": "2026-06-01 ~ 2026-08-31", "ops": ["查看详情", "下架"]}, {"name": "限时互通礼包", "id": "G10004", "scene": "全端经营礼包", "state": "Failed", "label": "已下架", "stock": "0/200", "period": "2026-04-01 ~ 2026-06-30", "ops": ["查看详情", "上架", "删除"]}, {"name": "春季回流礼包", "id": "G10009", "scene": "全端经营礼包", "state": "Failed", "label": "已下架", "stock": "0/150", "period": "2026-03-01 ~ 2026-05-31", "ops": ["查看详情", "上架", "删除"]}, {"name": "测试互通礼包", "id": "G10010", "scene": "全端经营礼包", "state": "Failed", "label": "已下架", "stock": "0/100", "period": "2026-02-01 ~ 2026-04-30", "ops": ["查看详情", "上架", "删除"]}];
+  tbody.innerHTML = rows.map(function(g) {
+    var ops = (g.ops || []).map(function(op) {
+      var cls = op === "删除" ? "action-link danger" : "action-link";
+      return '<a href="#" class="' + cls + '">' + op + '</a>';
+    }).join("");
+    return '<tr><td><div class="cell-text-stack"><span class="cell-name">' + g.name + '</span><span class="cell-sub">ID: ' + (g.id||'') + '</span></div></td>' +
+      '<td>' + (g.scene||'') + '</td><td><span class="state-tag" data-state="' + g.state + '">' + g.label + '</span></td>' +
+      '<td>' + (g.stock||'') + '</td><td>' + (g.period||'') + '</td><td class="col-action"><div class="cell-actions">' + ops + '</div></td></tr>';
+  }).join("");
+  tbody.dataset.rendered = "1";
+  var summary = panel ? panel.querySelector(".table-footer .summary") : null;
+  if (summary) summary.textContent = "显示第 1 条-第 " + Math.min(10, rows.length) + " 条，共 " + rows.length + " 条";
+}
+</script><script>
+window.init_gift_create = function () {
+  var main = document.getElementById("contentArea").querySelector(".main");
+  if (!main) return;
+  var title = main.querySelector("#form-page-title");
+  var desc = main.querySelector("#form-page-desc");
+  if (title) title.textContent = "全端经营礼包";
+  if (desc) desc.textContent = "支持游戏在全端场景经营，配置后在游戏内会有引导弹窗至app，提升用户长续留存。";
+  var meta = main.querySelector("#form-meta-row");
+  if (meta && true) meta.style.display = "none";
+  var bc = main.querySelector(".breadcrumb");
+  if (bc) bc.innerHTML = "<a href=\"#\" data-route=\"capability-center\">能力中心</a><span class=\"sep\">/</span><a href=\"#\" data-route=\"gift-list\">道具&礼包营销</a><span class=\"sep\">/</span><span class=\"current\">新建礼包</span>";
+  if (window.renderGiftForm) window.renderGiftForm(main, "互通畅玩礼包", "gift-list", "gift-list", "Games-design-skill/assets/examples/example-download-path.png");
+};
+</script>
+<script>window.ICON_CALENDAR_SVG = "<svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><g transform=\"translate(1.3333333333 1.3333333333) scale(0.5555555556)\"><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M4 20V8H20V20H4ZM2 4C2 2.89543 2.89543 2 4 2H20C21.1046 2 22 2.89543 22 4V20C22 21.1046 21.1046 22 20 22H4C2.89543 22 2 21.1046 2 20V4ZM6 10.5C6 10.2239 6.22386 10 6.5 10H8.5C8.77614 10 9 10.2239 9 10.5V12.5C9 12.7761 8.77614 13 8.5 13H6.5C6.22386 13 6 12.7761 6 12.5V10.5ZM6.5 15C6.22386 15 6 15.2239 6 15.5V17.5C6 17.7761 6.22386 18 6.5 18H8.5C8.77614 18 9 17.7761 9 17.5V15.5C9 15.2239 8.77614 15 8.5 15H6.5ZM10.5 10.5C10.5 10.2239 10.7239 10 11 10H13C13.2761 10 13.5 10.2239 13.5 10.5V12.5C13.5 12.7761 13.2761 13 13 13H11C10.7239 13 10.5 12.7761 10.5 12.5V10.5ZM11 15C10.7239 15 10.5 15.2239 10.5 15.5V17.5C10.5 17.7761 10.7239 18 11 18H13C13.2761 18 13.5 17.7761 13.5 17.5V15.5C13.5 15.2239 13.2761 15 13 15H11ZM15 10.5C15 10.2239 15.2239 10 15.5 10H17.5C17.7761 10 18 10.2239 18 10.5V12.5C18 12.7761 17.7761 13 17.5 13H15.5C15.2239 13 15 12.7761 15 12.5V10.5ZM15.5 15C15.2239 15 15 15.2239 15 15.5V17.5C15 17.7761 15.2239 18 15.5 18H17.5C17.7761 18 18 17.7761 18 17.5V15.5C18 15.2239 17.7761 15 17.5 15H15.5Z\" fill=\"rgba(28,31,35,0.35)\"/></g></svg>";
+
+window.initSemiWidgets = function (root) {
+  root = root || document;
+  root.querySelectorAll(".semi-select-static").forEach(function (wrap) {
+    if (wrap.dataset.semiBound) return;
+    wrap.dataset.semiBound = "1";
+    var trigger = wrap.querySelector(".semi-select-selection");
+    var dropdown = wrap.querySelector(".semi-select-dropdown");
+    var textEl = wrap.querySelector(".semi-select-selection-text");
+    var hidden = wrap.querySelector('input[type="hidden"]');
+    if (!trigger || !dropdown || !textEl) return;
+    function close() {
+      wrap.classList.remove("is-open");
+      wrap.setAttribute("aria-expanded", "false");
+      dropdown.hidden = true;
+    }
+    function open() {
+      root.querySelectorAll(".semi-select-static.is-open").forEach(function (w) {
+        if (w !== wrap) {
+          w.classList.remove("is-open");
+          w.setAttribute("aria-expanded", "false");
+          var d = w.querySelector(".semi-select-dropdown");
+          if (d) d.hidden = true;
+        }
+      });
+      wrap.classList.add("is-open");
+      wrap.setAttribute("aria-expanded", "true");
+      dropdown.hidden = false;
+    }
+    trigger.addEventListener("click", function (e) {
+      e.stopPropagation();
+      if (wrap.classList.contains("is-open")) close();
+      else open();
+    });
+    dropdown.querySelectorAll(".semi-select-option").forEach(function (opt) {
+      opt.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var val = opt.dataset.value || opt.textContent;
+        textEl.textContent = val;
+        textEl.classList.remove("semi-select-selection-placeholder");
+        textEl.classList.add("semi-select-selection-value");
+        if (hidden) hidden.value = val;
+        dropdown.querySelectorAll(".semi-select-option").forEach(function (o) {
+          o.classList.toggle("is-selected", o === opt);
+        });
+        close();
+      });
+    });
+  });
+  function bindPicker(wrap, panelSel, textSel, hiddenSel, isRange) {
+    if (wrap.dataset.semiBound) return;
+    wrap.dataset.semiBound = "1";
+    var panel = wrap.querySelector(panelSel);
+    if (!panel) return;
+    var hidden = wrap.querySelector(hiddenSel);
+    wrap.addEventListener("click", function (e) {
+      if (e.target.closest(panelSel)) return;
+      e.stopPropagation();
+      var open = wrap.classList.toggle("is-open");
+      wrap.setAttribute("aria-expanded", open ? "true" : "false");
+      panel.hidden = !open;
+    });
+    if (isRange) {
+      var startIn = panel.querySelector('[data-role="start"]');
+      var endIn = panel.querySelector('[data-role="end"]');
+      var startEl = wrap.querySelector(".semi-dp-start");
+      var endEl = wrap.querySelector(".semi-dp-end");
+      function syncRange() {
+        if (startIn && startIn.value && startEl) {
+          startEl.textContent = startIn.value.replace("T", " ");
+          startEl.classList.remove("semi-dp-placeholder");
+          startEl.classList.add("semi-dp-value");
+        }
+        if (endIn && endIn.value && endEl) {
+          endEl.textContent = endIn.value.replace("T", " ");
+          endEl.classList.remove("semi-dp-placeholder");
+          endEl.classList.add("semi-dp-value");
+        }
+        if (hidden && startIn && endIn) hidden.value = (startIn.value || "") + "~" + (endIn.value || "");
+      }
+      if (startIn) startIn.addEventListener("change", syncRange);
+      if (endIn) endIn.addEventListener("change", syncRange);
+    } else {
+      var input = panel.querySelector("input");
+      var textEl = wrap.querySelector(textSel);
+      if (input && textEl) {
+        input.addEventListener("change", function () {
+          if (!input.value) return;
+          var display = input.value.replace("T", " ");
+          textEl.textContent = display;
+          textEl.classList.remove("semi-dp-placeholder", "semi-tp-placeholder");
+          textEl.classList.add("semi-dp-value", "semi-tp-value");
+          if (hidden) hidden.value = input.value;
+        });
+      }
+    }
+  }
+  root.querySelectorAll(".semi-datepicker-static").forEach(function (wrap) {
+    var isRange = wrap.classList.contains("semi-dp-range");
+    bindPicker(wrap, ".semi-dp-panel", ".semi-dp-text", 'input[type="hidden"]', isRange);
+  });
+  root.querySelectorAll(".semi-timepicker-static").forEach(function (wrap) {
+    bindPicker(wrap, ".semi-tp-panel", ".semi-tp-text", 'input[type="hidden"]', false);
+  });
+  root.querySelectorAll('[data-role="datepicker-trigger"]').forEach(function (wrap) {
+    if (wrap.dataset.semiBound) return;
+    wrap.dataset.semiBound = "1";
+    var icon = wrap.querySelector(".ctrl-suffix-icon");
+    var display = wrap.querySelector('[data-role="control"]');
+    var native = wrap.querySelector('[data-role="native-picker"]');
+    var hidden = wrap.querySelector('input[type="hidden"]');
+    if (icon && window.ICON_CALENDAR_SVG) icon.innerHTML = window.ICON_CALENDAR_SVG;
+    if (!display || !native) return;
+    function openPicker() {
+      try {
+        if (typeof native.showPicker === "function") native.showPicker();
+        else native.focus();
+      } catch (e) { native.focus(); }
+    }
+    wrap.addEventListener("click", function (e) {
+      if (e.target === native) return;
+      e.stopPropagation();
+      openPicker();
+    });
+    display.addEventListener("click", function (e) { e.stopPropagation(); openPicker(); });
+    native.addEventListener("change", function () {
+      if (!native.value) return;
+      display.value = native.value.replace("T", " ");
+      display.style.color = "";
+      if (hidden) hidden.value = native.value;
+    });
+    native.addEventListener("click", function (e) { e.stopPropagation(); });
+  });
+};
+document.addEventListener("click", function () {
+  document.querySelectorAll(".semi-select-static.is-open").forEach(function (w) {
+    w.classList.remove("is-open");
+    w.setAttribute("aria-expanded", "false");
+    var d = w.querySelector(".semi-select-dropdown");
+    if (d) d.hidden = true;
+  });
+  document.querySelectorAll(".semi-datepicker-static.is-open, .semi-timepicker-static.is-open").forEach(function (w) {
+    w.classList.remove("is-open");
+    w.setAttribute("aria-expanded", "false");
+    var p = w.querySelector(".semi-dp-panel, .semi-tp-panel");
+    if (p) p.hidden = true;
+  });
+});
+</script>
+<script>
+window.renderOnboard = function() {
+  var el = document.getElementById("onboard-root");
+  if (!el) return;
+  var step = 0;
+  var steps = ["签署协议", "注册移动应用", "App 提审上线 & 礼包配置"];
+  var agreementHtml = "<p>为更好地为您提供本公司小游戏 App 端接入服务（以下简称为「本服务」），请您仔细阅读本《小游戏 App 端接入服务协议》（以下简称「本协议」），在充分理解并认同后再开通本服务。</p><p>本协议系您与本公司（或本公司关联方，以下合称为「本公司」）就您在 App 端开通、登录、使用本服务，以及其他一切通过本服务获取广告收入的相关行为所订立的权利义务规范。</p><p>您在任一终端中完成本服务的开通流程、勾选「同意」按钮，或以其他方式登录、使用本服务的，即视为您已完全、充分理解并同意接受本协议的全部内容，并同意遵守本协议及与本服务相关的各项规则、规范。若您不同意本协议的任何内容，请您立即停止注册、登录或使用本服务。请您务必审慎阅读并充分理解本协议的各项条款，特别是涉及责任限制或免责、权利许可与信息使用、法律适用及争议解决等重要内容。其中，限制或免责条款可能会以加粗、下划线等形式提示您重点关注。</p><p>1. 游戏平台：指本公司拥有或经合法授权有权使用的、为移动游戏产品提供展示、信息存储、宣传推广等相关服务的移动网络平台，包括前述平台网站的下属子平台及子页面。本协议所指游戏平台包括但不限于：本公司运营或具有合法授权的「今日头条」「西瓜视频」「火山小视频」「抖音」「皮皮虾」等移动客户端应用程序。游戏平台的具体范围以本公司公示信息为准。</p><p>2. 小游戏：指您自主研发，或经相关权利人合法授权后取得运营权的小游戏产品。您依法享有该小游戏（包括但不限于游戏软件、游戏名称、商标、游戏内容、游戏内各元素等）的全部著作权及其他知识产权，或已取得前述权利的合法授权，并有权向本公司授予与该小游戏相关的权利并签署本协议。</p><p>3. StarkMini 技术：指由本公司提供的用于减小小游戏包体、便利您将小游戏接入游戏平台的技术方案。您可自主选择是否使用该技术。</p><p>4. 小游戏广告组件系统服务：指小游戏开发者通过调用广告服务组件，在小游戏页面内创建广告位、获取并嵌入相应代码，为广告主进行流量推广的功能（以下简称「本服务」）。</p><p>5. 您：指同意本协议内容，具备履行本服务所需的相应资质和能力，并按照本协议约定履行相关义务的小游戏开发者。</p><p>6. 广告主：指通过本公司广告管理后台参与竞拍，竞拍成功并获得在您的小游戏广告位投放广告权利的客户。</p><p>7. 联盟展示：指在您的小游戏中投放广告，您根据本服务提供相应广告展示位置。在广告投放完成后，您可按约定比例获得广告收益结算。</p><p>8. 游戏平台用户：指通过游戏平台使用小游戏的用户。某一用户是否通过游戏平台使用小游戏，以本公司实际采用的技术手段判断，包括但不限于接入游戏的 SDK 等方式。</p><p>9. 游戏推广：指您授权本公司通过发行人计划、用户激励推广或其他本公司指定方式推广小游戏。各推广方式的具体内容以本公司公示的信息为准，本公司有权根据经营情况对相关内容进行调整。</p>";
+  var TICK_SVG = '<svg class="semi-steps-tick" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9.25" stroke="#1c5cfb" stroke-width="1.5"/><path d="M8.25 12.25l2.25 2.25 5.25-5.5" stroke="#1c5cfb" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function renderStepsBar(current) {
+    return '<div class="semi-steps-basic" role="list">' + steps.map(function(title, i) {
+      var status = i < current ? 'finish' : (i === current ? 'process' : 'wait');
+      var done = i < current;
+      var icon = status === 'finish'
+        ? '<span class="semi-steps-item-icon">' + TICK_SVG + '</span>'
+        : '<span class="semi-steps-item-icon"><span class="semi-steps-item-number-icon">' + (i + 1) + '</span></span>';
+      return '<div class="semi-steps-item semi-steps-item-' + status + (done ? ' semi-steps-item-done' : '') + '" role="listitem" aria-current="' + (i === current ? 'step' : 'false') + '">' +
+        '<div class="semi-steps-item-container">' +
+        '<div class="semi-steps-item-left">' + icon + '</div>' +
+        '<div class="semi-steps-item-content"><div class="semi-steps-item-title"><div class="semi-steps-item-title-text">' + title + '</div></div></div>' +
+        '</div></div>';
+    }).join("") + '</div>';
+  }
+  function render() {
+    var html = renderStepsBar(step);
+    if (step === 0) {
+      html += '<h2 class="section-title">签约须知</h2><div class="onboard-agreement">' + agreementHtml + '</div>';
+      html += '<div class="onboard-action-row"><div class="choice-group"><label class="choice-item"><input type="checkbox" id="ob-agree" /><span class="check-box"></span>我已阅读并同意以上协议</label></div><button type="button" class="btn-primary" id="ob-sign">确认签署</button></div>';
+    } else if (step === 1) {
+      html += '<div class="form-sections"><section class="form-section">';
+      html += '<h3 class="section-title">移动应用信息</h3><p class="form-desc">填写对应的移动应用信息，确保游戏数据互通</p>';
+      html += '<div class="form-body">';
+      html += '<div class="form-cell is-center"><div class="form-label-col"><span class="form-label">应用名称<span class="req">*</span></span></div><div class="form-control-col"><input class="ctrl ctrl-input" value="开心欢乐豆" /></div></div>';
+      html += '<div class="form-cell"><div class="form-label-col"><span class="form-label">应用类别<span class="req">*</span></span></div><div class="form-control-col">' + "<div class=\"semi-select-static\" data-select-id=\"ob-app-category\" style=\"width:100%\" role=\"combobox\" aria-haspopup=\"listbox\" aria-expanded=\"false\"><div class=\"semi-select-selection\" tabindex=\"0\"><span class=\"semi-select-selection-text semi-select-selection-placeholder\">请选择应用类别</span><span class=\"semi-select-arrow\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 6l4 4 4-4\" stroke=\"#2E3238\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span></div><div class=\"semi-select-dropdown\" role=\"listbox\" hidden><div class=\"semi-select-option\" role=\"option\" data-value=\"游戏\">游戏</div><div class=\"semi-select-option\" role=\"option\" data-value=\"工具\">工具</div><div class=\"semi-select-option\" role=\"option\" data-value=\"社交\">社交</div><div class=\"semi-select-option\" role=\"option\" data-value=\"教育\">教育</div><div class=\"semi-select-option\" role=\"option\" data-value=\"其他\">其他</div></div><input type=\"hidden\" id=\"ob-app-category\" value=\"\" /></div>" + '</div></div>';
+      html += '<div class="form-cell"><div class="form-label-col"><span class="form-label">应用官网<span class="req">*</span></span></div><div class="form-control-col"><input class="ctrl ctrl-input" placeholder="请输入官网链接" /><span class="field-hint">请填写介绍应用业务的官网链接，并确保可正常访问网址；官网需完成 ICP 备案，ICP 备案主体需与开发者主体一致，或与开发者主体为总分公司关系（请在「备注」说明为总分公司关系）；若官网需账号登录后才能访问，请在「备注」填写测试账号&密码</span></div></div>';
+      html += '<div class="form-cell"><div class="form-label-col"><span class="form-label">备注</span></div><div class="form-control-col"><div class="textarea-wrap"><textarea class="ctrl ctrl-textarea" placeholder="请输入备注信息，200字以内" maxlength="200"></textarea></div><span class="field-hint">若应用官网需登录，请填写测试账号；若应用官网的 ICP 备案主体不一致，请备注说明备案主体与开发者主体的关系（如是总分公司）</span></div></div>';
+      html += '<div class="form-cell"><div class="form-label-col"><span class="form-label">Android 应用包名称<span class="req">*</span></span></div><div class="form-control-col"><input class="ctrl ctrl-input" placeholder="请输入Android应用包名称" /><span class="field-hint">应用在一台设备上的唯一标识，在 manifest 文件里声明，该包名和正式发布应用的包名一致</span></div></div>';
+      html += '<div class="form-cell"><div class="form-label-col"><span class="form-label">Android 应用包签名<span class="req">*</span></span></div><div class="form-control-col"><input class="ctrl ctrl-input" placeholder="请输入Android应用包签名" /><span class="field-hint">用于对当前应用进行二次身份校验，开发者可以使用签名生成工具直接从安装当前应用的手机中获取。应用签名由开发者签名该应用的 keystore 文件决定</span></div></div>';
+      html += '<div class="onboard-action-row"><div class="choice-group"><label class="choice-item"><input type="checkbox" id="ob-app-agree" /><span class="check-box"></span>我已阅读并同意<a href="#" class="meta-link">《移动应用/网站应用服务协议》</a></label></div><button type="button" class="btn-primary" id="ob-submit">提交审核</button></div>';
+      html += '</div></section></div>';
+    } else {
+      html += '<div class="onboard-step3-cards">';
+      html += '<section class="onboard-step3-card"><div class="step3-body"><h3 class="section-title">App 提审上线</h3><p class="desc">前往巨量引擎工作台-应用管理上传绑定包体</p></div><button type="button" class="btn-primary">绑定包体</button></section>';
+      html += '<section class="onboard-step3-card"><div class="step3-body"><h3 class="section-title">数据查询</h3><p class="desc">前往虚拟支付-支付数据查看数据</p></div><button type="button" class="btn-primary">查看数据</button></section>';
+      html += '<section class="onboard-step3-card"><div class="step3-body"><h3 class="section-title">礼包配置</h3><p class="desc">前往能力中心-道具&礼包营销</p></div><button type="button" class="btn-primary" id="ob-gift">开始配置</button></section>';
+      html += '</div>';
+    }
+    el.innerHTML = html;
+    if (window.initSemiWidgets) window.initSemiWidgets(el);
+    var sign = document.getElementById("ob-sign");
+    if (sign) sign.onclick = function() { if (!document.getElementById("ob-agree").checked) return showToast("请先同意协议"); showToast("签署成功"); step=1; render(); };
+    var sub = document.getElementById("ob-submit");
+    if (sub) sub.onclick = function() { if (!document.getElementById("ob-app-agree").checked) return showToast("请先同意协议"); showToast("注册成功"); step=2; render(); };
+    var gift = document.getElementById("ob-gift");
+    if (gift) gift.onclick = function() { spaNavigate("gift-list"); };
+  }
+  render();
+};
+
+var GIFT_ICON_PLUS_SVG =
+  '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+  '<path d="M8 3.33333V12.6667M3.33333 8H12.6667" stroke="rgba(28,31,35,0.6)" stroke-width="1.33333" stroke-linecap="round"/></svg>';
+var GIFT_BTN_PLUS_SVG =
+  '<svg class="btn-light-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">' +
+  '<path d="M8 3.333v9.334M3.333 8h9.334" stroke="currentColor" stroke-width="1.33" stroke-linecap="round"/></svg>';
+
+window.renderGiftForm = function(main, giftName, cancelRoute, submitRoute, previewImage) {
+  var el = main.querySelector(".form-sections");
+  if (!el) return;
+  el.innerHTML = '<section class="form-section"><h3 class="section-title">礼包信息</h3><div class="form-body">' +
+    '<div class="form-cell is-center"><div class="form-label-col"><span class="form-label">礼包名称</span></div><div class="form-control-col"><span>' + giftName + '</span></div></div>' +
+    '<div class="form-cell"><div class="form-label-col"><span class="form-label">礼包描述<span class="req">*</span></span></div><div class="form-control-col"><div class="textarea-wrap"><textarea class="ctrl ctrl-textarea" placeholder="最多25字" maxlength="25"></textarea></div></div></div>' +
+    '<div class="form-cell" data-field="datePicker"><div class="form-label-col"><span class="form-label">礼包生效期<span class="req">*</span></span></div><div class="form-control-col">' + "<div class=\"ctrl-suffix-wrap\" data-role=\"datepicker-trigger\" data-picker-id=\"gift-effective-period\" data-type=\"dateTime\"><input class=\"ctrl ctrl-input\" type=\"text\" data-role=\"control\" readonly placeholder=\"请选择日期与时间\" aria-label=\"请选择日期与时间\" /><span class=\"ctrl-suffix-icon\" aria-hidden=\"true\"></span><input type=\"datetime-local\" data-role=\"native-picker\" tabindex=\"-1\" aria-hidden=\"true\" /><input type=\"hidden\" id=\"gift-effective-period\" value=\"\" /></div>" + '<span class="field-hint">玩法上架生效时间，审核通过后已超过起始生效时间，玩法自动上架</span></div></div>' +
+    '<div class="form-cell"><div class="form-label-col"><span class="form-label">背景配图<span class="req">*</span></span></div><div class="form-control-col"><div class="upload-card size-16x9" aria-hidden="true">' + GIFT_ICON_PLUS_SVG + '</div><span class="field-hint">图片文件格式为 jpg, png, jpeg, 且单张图片大小不超过1MB，尺寸仅支持16:9</span></div></div>' +
+    '<div class="form-cell is-center"><div class="form-label-col"><span class="form-label">礼包领取条件</span></div><div class="form-control-col"><span>完成app端下载登录后，可以领取</span></div></div>' +
+    '</div></section>' +
+    '<section class="form-section"><h3 class="section-title">礼包下发</h3><div class="form-body">' +
+    '<div class="form-cell"><div class="form-label-col"><span class="form-label">关联道具</span></div><div class="form-control-col"><button type="button" class="btn-light">' + GIFT_BTN_PLUS_SVG + '<span>可添加道具</span></button></div></div>' +
+    '<div class="form-cell"><div class="form-label-col"><span class="form-label">下发库存</span></div><div class="form-control-col"><div class="choice-group" data-role="stock-options"><label class="choice-item"><input type="radio" name="stock" value="unlimited" checked /><span class="radio-dot"></span>无库存限制</label><label class="choice-item"><input type="radio" name="stock" value="limited" /><span class="radio-dot"></span>有库存限制</label></div></div></div>' +
+    '<div class="form-cell" id="stock-qty-row" style="display:none"><div class="form-label-col"><span class="form-label">库存数量<span class="req">*</span></span></div><div class="form-control-col"><input class="ctrl ctrl-input" type="number" min="1" placeholder="请输入库存数量" /></div></div>' +
+    '</div></section>' +
+    '<section class="form-section"><h3 class="section-title">礼包通知</h3><div class="form-body">' +
+    '<div class="form-cell"><div class="form-label-col"><span class="form-label">库存不足通知</span></div><div class="form-control-col"><input class="ctrl ctrl-input" placeholder="请输入数值" /><span class="field-hint">库存少于输入数值，将会在当天进行短信+站内信通知管理者</span></div></div>' +
+    '</div></section>';
+  var preview = main.querySelector("#form-preview");
+  if (preview) {
+    preview.style.display = "";
+    preview.classList.add("has-gift-preview");
+  }
+  var previewTabs = main.querySelector("#form-preview-tabs");
+  if (previewTabs) previewTabs.classList.add("is-hidden");
+  var canvas = main.querySelector(".preview-canvas");
+  var caption = main.querySelector("#form-preview-caption");
+  if (caption) caption.classList.add("is-hidden");
+  if (canvas && previewImage) {
+    canvas.className = "preview-canvas gift-preview-canvas";
+    canvas.removeAttribute("aria-hidden");
+    canvas.style.width = "296px";
+    canvas.style.height = "auto";
+    canvas.style.margin = "auto auto 0";
+    canvas.style.padding = "0";
+    canvas.style.background = "transparent";
+    canvas.style.overflow = "visible";
+    canvas.innerHTML = '<img src="' + previewImage + '" alt="' + giftName + '" style="width:296px;height:auto;max-width:296px;display:block;object-fit:contain;" />';
+  }
+  if (window.initSemiWidgets) window.initSemiWidgets(main);
+  main.querySelectorAll('[data-field="datePicker"] .ctrl-suffix-icon').forEach(function(el) {
+    if (window.ICON_CALENDAR_SVG) el.innerHTML = window.ICON_CALENDAR_SVG;
+  });
+  main.querySelectorAll('input[name="stock"]').forEach(function(r) {
+    r.onchange = function() {
+      var row = document.getElementById("stock-qty-row");
+      if (row) row.style.display = r.value === "limited" ? "" : "none";
+    };
+  });
+  document.querySelectorAll("#form-footer button, #form-footer .btn").forEach(function(btn) {
+    if ((btn.textContent||"").indexOf("取消")>=0 && cancelRoute) btn.onclick = function(e) { e.preventDefault(); spaNavigate(cancelRoute); };
+    if ((btn.textContent||"").indexOf("提交")>=0 && submitRoute) btn.onclick = function(e) { e.preventDefault(); showToast("提交成功"); spaNavigate(submitRoute); };
+  });
+};
+</script>
+</body>
+</html>
